@@ -391,7 +391,7 @@ const applyIcoTint=()=>{document.body.classList.toggle('ic-kid',cfg.ico==='kid')
 /* ---------- sonido y voz ---------- */
 let AC;const ctx=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
 function tone(f,d=.15,t='sine',v=.2,w=0){try{const c=ctx(),o=c.createOscillator(),g=c.createGain(),s=c.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d)}catch(e){}}
-const pop=()=>tone(500+R(500),.12,'triangle',.25),win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.09)),oops=()=>{tone(300,.12,'sine',.15);tone(220,.18,'sine',.15,.12);onFail()};
+const pop=()=>tone(500+R(500),.12,'triangle',.25),win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.09)),oops=()=>{lockFor(700);tone(300,.12,'sine',.15);tone(220,.18,'sine',.15,.12);onFail()};
 /* voces: elige la más natural del dispositivo (mejorada, neural, premium…) */
 const cfg=(()=>{try{return JSON.parse(localStorage.getItem('pq_voz'))||{}}catch(e){return{}}})();cfg.rate=cfg.rate||.72;
 const saveCfg=()=>{try{localStorage.setItem('pq_voz',JSON.stringify(cfg))}catch(e){}};
@@ -421,8 +421,9 @@ const NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nue
 
 /* ---------- estrellas ---------- */
 const store={get(k){try{return +localStorage.getItem('pq_'+k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem('pq_'+k,v)}catch(e){}}};
+let roundLock=false,holdTill=0;const FREE=new Set(['burbujas','xilofono','pintar','animales']);const lockFor=ms=>{holdTill=Math.max(holdTill,Date.now()+ms)};
 let kid=null,act=null,stars={nino:store.get('nino'),nina:store.get('nina')},timers=[];
-function star(){mood('happy');stars[kid]++;store.set(kid,stars[kid]);$('#nst').textContent=stars[kid];win();confetti(stars[kid]%5===0?70:26);if(stars[kid]%5===0)setTimeout(()=>say('¡Bravo '+KIDS[kid].n+'! ¡Ya tienes '+stars[kid]+' estrellas!'),700)}
+function star(){if(!FREE.has(act))roundLock=true;mood('happy');stars[kid]++;store.set(kid,stars[kid]);$('#nst').textContent=stars[kid];win();confetti(stars[kid]%5===0?70:26);if(stars[kid]%5===0)setTimeout(()=>say('¡Bravo '+KIDS[kid].n+'! ¡Ya tienes '+stars[kid]+' estrellas!'),700)}
 function confetti(n){const cs=['#FFE5A3','#BFDFF5','#DCCEF4','#D1EBD8','#FAD8C4','#F4CBDC'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.background=cs[i%6];d.style.left=(innerWidth/2)+'px';d.style.top=(innerHeight/2)+'px';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${(Math.random()-.5)*innerWidth}px,${(Math.random()-.7)*innerHeight}px) rotate(${R(720)}deg)`;d.style.opacity=0});setTimeout(()=>d.remove(),1500)}}
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const clear=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)};
@@ -857,7 +858,12 @@ function applyNames(){cfg.names=cfg.names||{};const def={nino:'Niño',nina:'Niñ
 
 /* ---------- mascota, escuchar y pistas ---------- */
 let capture=false,intro=null,miss=0;
-Object.keys(G).forEach(k=>{const f=G[k];G[k]=()=>{capture=true;miss=0;f();capture=false}});
+Object.keys(G).forEach(k=>{const f=G[k];G[k]=()=>{capture=true;miss=0;roundLock=false;lockFor(350);f();capture=false}});
+/* anti doble pulsación: tras un toque válido se ignoran los toques durante 0,3 s; tras un fallo, 0,7 s;
+   y tras un acierto no se acepta nada hasta que empieza la ronda siguiente. Los juegos libres no se bloquean. */
+['pointerdown','click'].forEach(ev=>$('#stage').addEventListener(ev,e=>{if(FREE.has(act))return;
+  if(roundLock||Date.now()<holdTill){e.stopImmediatePropagation();e.preventDefault();return}
+  if(ev==='click')lockFor(300)},true));
 const MSG={happy:['¡Bien!','¡Genial!','¡Bravo!','¡Sí!','¡Qué listo!'],sad:['¡Casi!','¡Otra vez!','¡Tú puedes!']};
 function mood(m){const el=$('#pipo'),b=$('#bub');el.classList.remove('happy','sad');void el.getBoundingClientRect();el.classList.add(m);b.textContent=MSG[m][R(MSG[m].length)];b.classList.add('on');clearTimeout(mood.t);mood.t=setTimeout(()=>{b.classList.remove('on');el.classList.remove(m)},1500)}
 function onFail(){mood('sad');if(++miss>=2){const o=document.querySelector('#stage [data-ok]');if(o)o.classList.add('hint')}}
