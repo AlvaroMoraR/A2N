@@ -537,15 +537,19 @@ G.xilofono=()=>{const nt=[523,587,659,698,784,880,988,1047],cs=['#F7A8A8','#FAC9
   S().querySelectorAll('.xil button').forEach(b=>b.onpointerdown=()=>{const f=nt[b.dataset.i];tone(f,.7,'triangle',.3);tone(f*2,.35,'sine',.07);fx(b,'boing');if(++n%24===0)star()});
   say('¡Toca el xilófono!')};
 function canvasIn(el){const r=el.getBoundingClientRect(),d=devicePixelRatio||1;el.width=Math.round(r.width*d);el.height=Math.round(r.height*d);const g=el.getContext('2d');g.scale(d,d);g.lineCap=g.lineJoin='round';return[g,r.width,r.height]}
-G.pintar=()=>{const pal=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#f06292','#6d4c41'];let col=pal[0],last=null,len=0;
-  S().innerHTML=`<div class="cvw"><canvas id="cv"></canvas></div><div class="pal">${pal.map((c,i)=>`<button data-c="${c}" style="background:${c}"${i?'':' class="sel"'} aria-label="${CN[c]}"></button>`).join('')}<button class="clr" aria-label="Borrar"><i data-ic="eraser"></i></button></div>`;
-  const cv=$('#cv'),[g,W,H]=canvasIn(cv);g.lineWidth=Math.max(16,W/32);
-  const dot=(x,y)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,g.lineWidth/2,0,7);g.fill()};
-  cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}last=[e.offsetX,e.offsetY];dot(...last)};
-  cv.onpointermove=e=>{if(!last)return;g.strokeStyle=col;g.beginPath();g.moveTo(...last);g.lineTo(e.offsetX,e.offsetY);g.stroke();len+=Math.hypot(e.offsetX-last[0],e.offsetY-last[1]);last=[e.offsetX,e.offsetY];if(len>4000){len=0;star()}};
-  cv.onpointerup=cv.onpointercancel=()=>last=null;
+G.pintar=()=>{const pal=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#f06292','#6d4c41'];let col=pal[0],cur=null,len=0;const strokes=[];
+  S().innerHTML=`<div class="cvw"><canvas id="cv"></canvas></div><div class="pal">${pal.map((c,i)=>`<button data-c="${c}" style="background:${c}"${i?'':' class="sel"'} aria-label="${CN[c]}"></button>`).join('')}<button class="clr" aria-label="Deshacer lo último"><i data-ic="arrow-counter-clockwise"></i></button></div>`;
+  const cv=$('#cv'),[g,W,H]=canvasIn(cv),lw=Math.max(5,Math.min(9,W/70));
+  const paint=st=>{g.strokeStyle=g.fillStyle=st.c;g.lineWidth=st.w;const p=st.p;
+    if(p.length===1){g.beginPath();g.arc(p[0][0],p[0][1],st.w/2,0,7);g.fill();return}
+    g.beginPath();g.moveTo(...p[0]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.stroke()};
+  const redraw=()=>{g.clearRect(0,0,W,H);strokes.forEach(paint)};
+  cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}cur={c:col,w:lw,p:[[e.offsetX,e.offsetY]]};strokes.push(cur);paint(cur)};
+  cv.onpointermove=e=>{if(!cur)return;const l=cur.p[cur.p.length-1],q=[e.offsetX,e.offsetY];g.strokeStyle=cur.c;g.lineWidth=cur.w;g.beginPath();g.moveTo(...l);g.lineTo(...q);g.stroke();cur.p.push(q);
+    len+=Math.hypot(q[0]-l[0],q[1]-l[1]);if(len>6000){len=0;star()}};
+  cv.onpointerup=cv.onpointercancel=()=>cur=null;
   S().querySelectorAll('.pal [data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;S().querySelectorAll('.pal button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pop();say(CN[col])});
-  S().querySelector('.clr').onclick=()=>{g.clearRect(0,0,W,H);pop()};
+  S().querySelector('.clr').onclick=()=>{if(!strokes.length)return;strokes.pop();redraw();pop()};
   say('¡A pintar con el dedo!')};
 const EMO=[['😄','contento'],['😢','triste'],['😠','enfadado'],['😮','sorprendido'],['😴','dormido'],['😨','asustado']];
 G.emociones=()=>{const set=pickN(EMO,3),t=set[R(3)],q='¿Quién está '+t[1]+'?';
