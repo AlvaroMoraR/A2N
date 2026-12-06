@@ -265,6 +265,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
     <label>Límite al día <select id="lim"><option value="0">Sin límite</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select><span></span></label>
     <small>Al llegar al límite, Pipo les pide descansar y solo un mayor puede dar 15 minutos más.</small>
   </div>
+  <div class="tip voz"><b>Bloquear el móvil</b><button id="lhOpen" style="min-height:48px;border-radius:14px;background:var(--pipo);font-weight:900">Ver cómo bloquear el móvil</button></div>
   <div class="tip"><b>Para salir:</b> mantén pulsado el candado 2 segundos y resuelve la multiplicación.<br><b>Bloqueo total del móvil:</b> en iPhone activa <b>Acceso guiado</b> (Ajustes › Accesibilidad, luego triple clic en el botón lateral). En Android usa <b>Fijar aplicación</b> (Ajustes › Seguridad). Así ni el botón de inicio les saca.</div>
 </section>
 
@@ -284,6 +285,35 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
 .splash b{font-weight:900;font-size:clamp(28px,7vw,40px);background:var(--pipo);padding:14px 30px;border-radius:99px;box-shadow:0 6px 0 rgba(56,68,85,.12);animation:jump 1.6s ease-in-out infinite}
 .splash small{font-size:15px;opacity:.65}
 </style>
+<style>
+#lockhelp{z-index:50}
+#lockhelp .box{width:min(440px,100%);text-align:left;max-height:calc(100vh - 32px);overflow-y:auto}
+#lockhelp h3{text-align:center}#lockhelp .lead{text-align:center}
+.lhtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin:10px 0 12px}
+.lhtabs button{min-height:44px;border-radius:11px;font-weight:900}.lhtabs button.on{background:#fff;box-shadow:var(--shadow)}
+.lhsteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15.5px;line-height:1.45}.lhsteps[hidden]{display:none}.lhsteps b{font-weight:900}
+.lhnote{background:var(--mint);border-radius:14px;padding:10px 12px;font-size:14.5px;margin-top:12px}
+.lhbtns{display:grid;gap:8px;margin-top:14px}.lhbtns button{min-height:52px;border-radius:var(--radius-button);font-weight:900;font-size:17px;background:var(--bg)}.lhbtns .pri{background:var(--pipo)}
+</style>
+<div class="ov" id="lockhelp"><div class="box" role="dialog" aria-modal="true" aria-labelledby="lhT">
+  <h3 id="lhT">Antes de dárselo a los niños</h3>
+  <p class="lead">Una web no puede impedir que se salga con el botón de inicio. Activa el bloqueo del móvil y solo podrán salir con tu PIN.</p>
+  <div class="lhtabs"><button data-os="android">Android</button><button data-os="ios">iPhone</button></div>
+  <ol class="lhsteps" id="lhA">
+    <li>Ve a <b>Ajustes › Seguridad › Fijar aplicaciones</b> (en Samsung: <b>Seguridad y privacidad › Más ajustes de seguridad</b>).</li>
+    <li>Actívalo y marca <b>«Pedir PIN para dejar de fijar»</b>.</li>
+    <li>Vuelve aquí, abre <b>Recientes</b> (el cuadrado o desliza hacia arriba y espera), toca el icono del navegador y elige <b>Fijar</b>.</li>
+    <li>Para quitarlo: mantén <b>Atrás + Recientes</b> (o desliza arriba y mantén) y pon tu PIN.</li>
+  </ol>
+  <ol class="lhsteps" id="lhI" hidden>
+    <li>Ve a <b>Ajustes › Accesibilidad › Acceso guiado</b>, actívalo y pon un <b>código</b>.</li>
+    <li>Vuelve aquí y pulsa <b>tres veces el botón lateral</b> (o el botón de inicio).</li>
+    <li>Rodea con el dedo la <b>barra de Safari</b> para desactivarla y toca <b>Iniciar</b>.</li>
+    <li>Para quitarlo: pulsa tres veces el botón lateral y pon tu código.</li>
+  </ol>
+  <div class="lhnote">Dentro de la app, para cambiar de juego o salir: mantén el <b>candado</b> 2 segundos y resuelve la multiplicación.</div>
+  <div class="lhbtns"><button class="pri" id="lhOk">Entendido</button><button id="lhNo">No volver a mostrar</button></div>
+</div></div>
 <div class="ov on" id="splash"><button class="splash" id="splashB"><svg class="pipo" viewBox="0 0 100 100"><use href="#pipoS"/></svg><b>¡Toca para empezar!</b><small>Se abrirá a pantalla completa</small></button></div>
 <div class="ov" id="rest"><div class="box"><svg class="pipo" viewBox="0 0 100 100" style="width:120px;height:120px;margin:0 auto 8px"><use href="#pipoS"/></svg>
   <h3>¡Hora de descansar!</h3><p>Lo has hecho genial. Mañana jugamos más.</p>
@@ -795,6 +825,15 @@ let locked=false,wake=null;
 let userExit=false;
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const goFS=()=>{if(isFS())return;const el=document.documentElement;try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+/* ayuda de bloqueo para mayores al iniciar */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const lhTab=os=>{document.querySelectorAll('.lhtabs button').forEach(b=>b.classList.toggle('on',b.dataset.os===os));$('#lhA').hidden=os!=='android';$('#lhI').hidden=os!=='ios'};
+document.querySelectorAll('.lhtabs button').forEach(b=>b.onclick=()=>lhTab(b.dataset.os));
+const lhShow=()=>{lhTab(isIOS?'ios':'android');$('#lockhelp').classList.add('on')};
+$('#lhOk').onclick=()=>$('#lockhelp').classList.remove('on');
+$('#lhNo').onclick=()=>{cfg.lockTip=1;saveCfg();$('#lockhelp').classList.remove('on')};
+$('#lhOpen').onclick=lhShow;
+if(!cfg.lockTip)lhShow();
 $('#splashB').onclick=()=>{goFS();ctx();$('#splash').classList.remove('on');say('¡Hola! Soy Pipo. ¿Jugamos?')};
 document.addEventListener('pointerdown',()=>{if(!userExit&&!isFS()&&!$('#splash').classList.contains('on'))goFS()},true);
 /* app instalada: atrapar el botón Atrás y funcionar sin conexión */
