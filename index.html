@@ -881,7 +881,7 @@ document.addEventListener('visibilitychange',async()=>{if(locked&&!document.hidd
 ['contextmenu','selectstart','dragstart','gesturestart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1||locked)e.preventDefault()},{passive:false});
 let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300)e.preventDefault();lastT=n},{passive:false});
-window.addEventListener('beforeunload',e=>{if(locked){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(!userExit&&!$('#splash').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 document.addEventListener('keydown',e=>{if(locked&&(e.key==='Escape'||e.key==='Backspace'))e.preventDefault()});
 }
 </script>
