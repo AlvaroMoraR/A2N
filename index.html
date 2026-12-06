@@ -43,6 +43,20 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .pipo{display:block;overflow:visible}.pipo.happy{animation:jump .7s}.pipo.sad{animation:droop .9s}
 .sky{background:radial-gradient(ellipse 90px 34px at 12% 14%,var(--cloud) 98%,transparent),radial-gradient(ellipse 70px 26px at 18% 10%,var(--cloud) 98%,transparent),radial-gradient(ellipse 110px 38px at 82% 22%,var(--cloud) 98%,transparent),radial-gradient(ellipse 70px 26px at 76% 18%,var(--cloud) 98%,transparent),var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* vasos del escondite: vaso de fiesta boca abajo */
+.cup .cv{border-radius:10px 10px 6px 6px!important;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(56,68,85,.10) 0 9%,transparent 9% 84%,rgba(255,255,255,.75) 84% 88%,transparent 88%),repeating-linear-gradient(90deg,#F7B8A0 0 16px,#FBD9CB 16px 26px)!important;box-shadow:none!important;filter:drop-shadow(0 6px 0 rgba(56,68,85,.12))}
+.cup .cv::after{content:none!important;display:none!important}
+.cups{padding-top:120px!important}
+.cup:nth-child(2) .cv{background:linear-gradient(to bottom,rgba(56,68,85,.10) 0 9%,transparent 9% 84%,rgba(255,255,255,.75) 84% 88%,transparent 88%),repeating-linear-gradient(90deg,#A9CDF0 0 16px,#D5E8F8 16px 26px)!important}
+.cup:nth-child(3) .cv{background:linear-gradient(to bottom,rgba(56,68,85,.10) 0 9%,transparent 9% 84%,rgba(255,255,255,.75) 84% 88%,transparent 88%),repeating-linear-gradient(90deg,#B9E3A6 0 16px,#DCF1D3 16px 26px)!important}
+.cup:nth-child(4) .cv{background:linear-gradient(to bottom,rgba(56,68,85,.10) 0 9%,transparent 9% 84%,rgba(255,255,255,.75) 84% 88%,transparent 88%),repeating-linear-gradient(90deg,#C9B5EE 0 16px,#E4D9F7 16px 26px)!important}
+/* textos centrados en sus burbujas */
+.bar .who,.bar .lvc,.bar .stars{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;line-height:1;padding:0 16px;box-sizing:border-box;white-space:nowrap;text-align:center}
+.bar .stars i,.bar .stars svg{display:block;flex:none}
+@media(max-width:420px){.bar .who{display:none}}
+.bubble{text-align:center}
+.kid b,.kid small{text-align:center;line-height:1.15}
 </style>
 </head>
 <body>
