@@ -149,7 +149,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .lab canvas{background:transparent!important;box-shadow:none!important}
 .cvw{flex:1;align-self:stretch;position:relative;min-height:200px}.cvw canvas{position:absolute;inset:0;width:100%;height:100%;background:#fff;border-radius:var(--radius-card);touch-action:none;box-shadow:0 6px 0 var(--soft)}
 .pal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.pal button{width:52px;height:52px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.15)}.pal .sel{outline:5px solid var(--ink);outline-offset:3px}.pal .clr{background:var(--card);font-size:26px}
-.emo{font-size:clamp(56px,15vw,96px)!important}
+.emo{font-size:clamp(56px,15vw,96px)!important}.opt.e2{min-width:clamp(112px,31vw,160px)!important;height:clamp(112px,31vw,160px)!important;font-size:clamp(64px,17vw,100px)!important}
 .cara{width:min(54vw,250px,34vh);height:auto;overflow:visible;flex:none}.cara .popin{animation:boing .5s;transform-box:fill-box;transform-origin:center}
 .opt.cf{min-width:0!important;width:clamp(96px,27vw,140px);height:clamp(96px,27vw,140px)!important;padding:4px;overflow:hidden}.opt.cf svg{width:100%;height:100%;display:block}.fe{min-width:clamp(100px,28vw,150px)!important;height:clamp(100px,28vw,150px)!important}.fe svg{width:86%;height:86%;display:block;filter:drop-shadow(0 4px 0 rgba(56,68,85,.10))}
 .blob.sm{width:clamp(64px,17vw,104px);height:clamp(64px,17vw,104px);display:grid;place-items:center;font-size:44px;font-weight:900;color:var(--ink)}.qb{background:var(--card);border:4px dashed var(--soft)}
@@ -381,7 +381,7 @@ eraser:'<path d="M9 42l24-24c3-3 7-3 10 0l9 9c3 3 3 7 0 10L37 52H19z"/><path d="
 'arrow-counter-clockwise':'<path d="M15 30a18 18 0 1 1 6 16" fill="none" stroke-width="6"/><path d="M8 17l7 13 13-7" fill="none" stroke-width="6"/>',
 timer:'<circle cx="32" cy="36" r="21"/><circle cx="32" cy="36" r="14" fill="#fff"/><path d="M25 7h14M32 7v8M32 36l7-7M50 16l4-4" fill="none"/>',
 'arrows-left-right':'<path d="M8 32h48M19 20L7 32l12 12M45 20l12 12-12 12" fill="none" stroke-width="6"/>'};
-const ICAL={'pencil-line':'escribir','hash':'contar','pencil-simple':'trazar','path':'laberinto','plus-minus':'sumas'};
+const ICAL={'inglesp':'ingles','pencil-line':'escribir','hash':'contar','pencil-simple':'trazar','path':'laberinto','plus-minus':'sumas'};
 const TINT=['#F4A7C3','#C4B0F0','#9CCBF2','#9ED8B0','#F9C09E','#FFD670'];
 const icSvg=n=>{const b=ICON[ICAL[n]||n];return b?`<svg class="ico ic-${ICAL[n]||n}" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--f)" stroke="var(--s)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`:''};
 const icFill=()=>document.querySelectorAll('i[data-ic]').forEach(e=>{const s=icSvg(e.dataset.ic);if(s)e.outerHTML=s;else e.removeAttribute('data-ic')});
@@ -409,8 +409,8 @@ try{pv();speechSynthesis.onvoiceschanged=pv;setTimeout(pv,800)}catch(e){}
 const say=t=>sayQ([[t,'es']]);
 
 /* ---------- datos ---------- */
-const KIDS={nino:{n:'Niño',c:'var(--ai)',acts:['globos','caras','espejo','formas','sonidos','cuerpo','escondite','grande','secuencias','xilofono','pintar','emociones','animales','colores','burbujas']},nina:{n:'Niña',c:'var(--al)',acts:['escribir','sumas','contar','laberinto','espejo','trazar','silabas','mezclas','diferente','ingles','letras','memoria','pintar']}};
-const ACTS={caras:['😠','Haz la cara','Pon la cara enfadada'],sumas:['➕','Sumas y restas','Hasta 100'],laberinto:['🌀','Laberintos','Lleva al pollito a casa'],espejo:['↔️','Espejo','Lados, giros y letras'],formas:['🔺','Formas','Encaja cada pieza'],sonidos:['👂','¿Quién hace…?','Adivina por el sonido'],cuerpo:['👃','Mi cara','¿Dónde está la nariz?'],escondite:['🙈','Escondite','¿Dónde se ha escondido?'],grande:['🐘','Grande y pequeño','¿Cuál es el grande?'],escribir:['📝','Escribir','Reto que se adapta'],xilofono:['🎹','Xilófono','Toca la música'],pintar:['🖍️','Pintar','Dibuja con el dedo'],emociones:['😊','Emociones','¿Cómo se siente?'],trazar:['✏️','Trazar','Letras y números'],silabas:['👏','Palmadas','Cuenta las sílabas'],mezclas:['🧪','Mezclar colores','¿Qué color sale?'],diferente:['🔍','El diferente','Encuentra el raro'],secuencias:['🔁','Secuencias','¿Qué viene ahora?'],ingles:['🇬🇧','Inglés','Escucha y toca'],globos:['🎈','Globos','Explota los de un color'],animales:['🐮','Animales','Toca y escucha'],colores:['🎨','Colores','¿Dónde está el rojo?'],burbujas:['🫧','Burbujas','Explota y cuenta'],letras:['🔤','Letras','¿Con qué letra empieza?'],contar:['🔢','Contar','Hasta 200'],memoria:['🃏','Parejas','Memoria']};
+const KIDS={nino:{n:'Niño',c:'var(--ai)',acts:['globos','caras','inglesp','espejo','formas','sonidos','cuerpo','escondite','grande','secuencias','xilofono','pintar','emociones','animales','colores','burbujas']},nina:{n:'Niña',c:'var(--al)',acts:['escribir','sumas','contar','laberinto','espejo','trazar','silabas','mezclas','diferente','ingles','letras','memoria','pintar']}};
+const ACTS={inglesp:['🇬🇧','Inglés','Hello! Escucha y toca'],caras:['😠','Haz la cara','Pon la cara enfadada'],sumas:['➕','Sumas y restas','Hasta 100'],laberinto:['🌀','Laberintos','Lleva al pollito a casa'],espejo:['↔️','Espejo','Lados, giros y letras'],formas:['🔺','Formas','Encaja cada pieza'],sonidos:['👂','¿Quién hace…?','Adivina por el sonido'],cuerpo:['👃','Mi cara','¿Dónde está la nariz?'],escondite:['🙈','Escondite','¿Dónde se ha escondido?'],grande:['🐘','Grande y pequeño','¿Cuál es el grande?'],escribir:['📝','Escribir','Reto que se adapta'],xilofono:['🎹','Xilófono','Toca la música'],pintar:['🖍️','Pintar','Dibuja con el dedo'],emociones:['😊','Emociones','¿Cómo se siente?'],trazar:['✏️','Trazar','Letras y números'],silabas:['👏','Palmadas','Cuenta las sílabas'],mezclas:['🧪','Mezclar colores','¿Qué color sale?'],diferente:['🔍','El diferente','Encuentra el raro'],secuencias:['🔁','Secuencias','¿Qué viene ahora?'],ingles:['🇬🇧','Inglés','Escucha y toca'],globos:['🎈','Globos','Explota los de un color'],animales:['🐮','Animales','Toca y escucha'],colores:['🎨','Colores','¿Dónde está el rojo?'],burbujas:['🫧','Burbujas','Explota y cuenta'],letras:['🔤','Letras','¿Con qué letra empieza?'],contar:['🔢','Contar','Hasta 200'],memoria:['🃏','Parejas','Memoria']};
 const ANIM=[['🐮','La vaca','muuuu'],['🐶','El perro','guau guau'],['🐱','El gato','miau'],['🐷','El cerdito','oinc oinc'],['🐑','La oveja','beeee'],['🐸','La rana','croac croac'],['🦆','El pato','cua cua'],['🦁','El león','grrrr'],['🐔','La gallina','co co co'],['🐴','El caballo','iiiiih'],['🐝','La abeja','bzzzz'],['🐘','El elefante','pruuu']];
 const COL=[['rojo','#e53935'],['azul','#1e88e5'],['amarillo','#fdd835'],['verde','#43a047'],['naranja','#fb8c00'],['morado','#8e24aa'],['rosa','#f06292']];
 const WORDS=[['🍎','MANZANA'],['🐻','OSO'],['☀️','SOL'],['🐟','PEZ'],['🏠','CASA'],['🌙','LUNA'],['🐢','TORTUGA'],['🍌','PLÁTANO'],['🦋','MARIPOSA'],['🚗','COCHE'],['🐘','ELEFANTE'],['⭐','ESTRELLA'],['🐭','RATÓN'],['🍇','UVAS'],['🦒','JIRAFA'],['☁️','NUBE'],['🐝','ABEJA'],['🎈','GLOBO'],['🦆','PATO'],['🍕','PIZZA'],['🐰','CONEJO'],['🥛','LECHE'],['🦷','DIENTE'],['🔥','FUEGO']];
@@ -761,6 +761,21 @@ G.caras=()=>{const keys=Object.keys(CAR),em=shuf(keys.filter(k=>k!==carLast))[0]
       else{fx(b,'wig');oops();const o=CAR[k];say((part==='ojos'?'Esos ojos están ':part==='boca'?'Esa boca está ':'Ese pelo está ')+o[g]+'. '+ask)}});
     return ask};
   const first=step();say('¡Pon la cara '+E.f+'! '+first)};
+
+
+/* ---------- Inglés para el pequeño (2-3 años): palabras muy conocidas, 2 opciones ---------- */
+const EN2=[['🐶','dog','perro'],['🐱','cat','gato'],['🐮','cow','vaca'],['🦆','duck','pato'],['🐷','pig','cerdo'],['🐸','frog','rana'],['⚽','ball','pelota'],['🚗','car','coche'],['🍎','apple','manzana'],['🍌','banana','plátano'],['👶','baby','bebé'],['🌙','moon','luna'],['☀️','sun','sol'],['🐟','fish','pez']];
+const EN2C=[['red','#e53935','rojo'],['blue','#1e88e5','azul'],['yellow','#fdd835','amarillo'],['green','#43a047','verde']];
+let en2First=true,en2Last='';
+G.inglesp=()=>{const n=stars.nino>30?3:2,col=Math.random()<.25,pool=col?EN2C.map(c=>({h:`<span class="blob sm" style="background:${c[1]};width:80%;height:80%"></span>`,en:c[0],es:c[2]})):EN2.map(w=>({h:w[0],en:w[1],es:w[2]}));
+  const set=pickN(pool.filter(x=>x.en!==en2Last),n),t=set[R(n)];en2Last=t.en;
+  const ask=()=>sayQ([['Where is the','en'],[t.en+'?','en']]);
+  S().innerHTML=`<button class="spk" aria-label="Escuchar otra vez"><i data-ic="speaker-high"></i></button><p class="q" style="margin-top:14px">Where is the ${t.en}?</p><div class="opts">${set.map((x,i)=>`<button class="opt emo e2" data-i="${i}"${x===t?' data-ok="1"':''} aria-label="${x.es}">${x.h}</button>`).join('')}</div>`;
+  S().querySelector('.spk').onclick=ask;
+  S().querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const x=set[b.dataset.i];
+    if(x===t){fx(b,'boing');sayQ([['Yes! '+t.en+'!','en'],[t.es+'.','es']]);star();later(G.inglesp,3000)}
+    else{fx(b,'wig');oops();sayQ([['This is the','en'],[x.en+'.','en'],['Where is the','en'],[t.en+'?','en']])}});
+  if(en2First){en2First=false;sayQ([['Hello!','en'],['¡Vamos a jugar en inglés!','es'],['Where is the','en'],[t.en+'?','en']])}else ask()};
 
 /* ---------- Espejo: lateralidad, orientación y letras en espejo (adaptativo) ----------
    Niño (2-3): arriba/abajo y orientación (¿mira igual?). Niña (5): izquierda/derecha,
