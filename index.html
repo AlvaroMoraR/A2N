@@ -55,8 +55,37 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .bar .who,.bar .lvc,.bar .stars{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;line-height:1;padding:0 16px;box-sizing:border-box;white-space:nowrap;text-align:center}
 .bar .stars i,.bar .stars svg{display:block;flex:none}
 @media(max-width:420px){.bar .who{display:none}}
+.bar .lvc[hidden]{display:none}
 .bubble{text-align:center}
 .kid b,.kid small{text-align:center;line-height:1.15}
+
+/* juegos dobles */
+.duob{width:min(720px,100%);margin-top:16px;border-radius:var(--radius-panel);background:linear-gradient(90deg,var(--al),var(--ai));padding:16px 12px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 0 rgba(56,68,85,.12);text-align:center}
+.duob span{font-weight:900;font-size:clamp(22px,5vw,30px)}.duob small{font-weight:700;opacity:.8}
+.dsels{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.dsels p{width:100%;text-align:center;font-weight:800;margin:0}
+.dsel{min-height:48px;border-radius:99px;padding:0 16px;background:var(--card);font-weight:900;font-size:18px;border:3px solid transparent;display:inline-flex;align-items:center;gap:6px}.dsel.on{border-color:var(--ink)}
+.act.off{opacity:.4;pointer-events:none}
+.duo{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;gap:4px;padding:4px 8px 8px}
+.duo .half{border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;min-height:0;overflow:hidden}
+.duo .top{transform:rotate(180deg)}
+.duo .tag{font-weight:900;font-size:18px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);border-radius:99px;padding:4px 14px}
+.duo .dq{font-weight:900;font-size:clamp(18px,4.6vw,24px);margin:0;text-align:center}
+.duo .tg{font-size:clamp(40px,11vw,64px);line-height:1.1;font-weight:900;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:92%}
+.duo .tg .sw{width:clamp(48px,13vw,70px);height:clamp(48px,13vw,70px);border-radius:50%;display:inline-block}
+.duo .dops{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.duo .dop{width:clamp(62px,18vw,92px);height:clamp(62px,18vw,92px);border-radius:20px;background:#fff;font-size:clamp(30px,8.5vw,46px);font-weight:900;display:grid;place-items:center;box-shadow:0 6px 0 rgba(56,68,85,.12);color:var(--ink)}
+.duo .dop .sw{width:70%;height:70%;border-radius:50%}
+.duo .jar{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap;padding:2px 0}
+.duo .jar i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--soft);font-style:normal;font-size:16px;display:grid;place-items:center;line-height:1}
+.dm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 10px}
+.dm .turn{font-weight:900;font-size:clamp(20px,5vw,28px);border-radius:99px;padding:8px 22px;display:inline-flex;align-items:center;gap:8px;transition:background .3s}
+.dm .score{display:flex;gap:10px;font-weight:900}.dm .score span{background:var(--card);border-radius:99px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px}
+.dg{position:absolute;inset:0;overflow:hidden}
+.dg .gbar{position:absolute;left:8px;right:8px;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:6px 12px;font-weight:900;font-size:18px}
+.dg .gbar.b1{bottom:8px}.dg .gbar.b2{top:8px;transform:rotate(180deg)}
+.dg .gbar .sw{width:28px;height:28px;border-radius:50%;flex:none}
+.dg .gbar .pips{display:flex;gap:4px}.dg .gbar .pips i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.8)}
 </style>
 </head>
 <body>
@@ -108,6 +137,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
   <p class="sub">Elige niño y actividad. Se abre a pantalla completa y queda bloqueada.</p>
   <div class="kids" id="kids">
   </div>
+  <button class="duob" id="duoB" hidden><span>👫 Juegos dobles</span><small>Dos niños a la vez, en la misma pantalla</small></button>
   <div class="acts" id="acts"><h2 id="actsT"></h2><div class="grid" id="actsG"></div></div>
 </section>
 
@@ -413,7 +443,8 @@ eraser:'<path d="M9 42l24-24c3-3 7-3 10 0l9 9c3 3 3 7 0 10L37 52H19z"/><path d="
 'arrow-counter-clockwise':'<path d="M15 30a18 18 0 1 1 6 16" fill="none" stroke-width="6"/><path d="M8 17l7 13 13-7" fill="none" stroke-width="6"/>',
 timer:'<circle cx="32" cy="36" r="21"/><circle cx="32" cy="36" r="14" fill="#fff"/><path d="M25 7h14M32 7v8M32 36l7-7M50 16l4-4" fill="none"/>',
 'arrows-left-right':'<path d="M8 32h48M19 20L7 32l12 12M45 20l12 12-12 12" fill="none" stroke-width="6"/>'};
-const ICAL={'inglesp':'ingles','pencil-line':'escribir','hash':'contar','pencil-simple':'trazar','path':'laberinto','plus-minus':'sumas'};
+ICON.duo='<circle cx="22" cy="19" r="9"/><circle cx="43" cy="22" r="8"/><path d="M7 55c0-12 6-21 15-21s15 9 15 21Z"/><path d="M29 55c0-10 6-18 14-18s13 8 13 18Z"/>';
+const ICAL={'duoreto':'duo','duomemo':'memoria','duoglobos':'globos','inglesp':'ingles','pencil-line':'escribir','hash':'contar','pencil-simple':'trazar','path':'laberinto','plus-minus':'sumas'};
 const TINT=['#F4A7C3','#C4B0F0','#9CCBF2','#9ED8B0','#F9C09E','#FFD670'];
 const icSvg=n=>{const b=ICON[ICAL[n]||n];return b?`<svg class="ico ic-${ICAL[n]||n}" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--f)" stroke="var(--s)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${b}</g></svg>`:''};
 const icFill=()=>document.querySelectorAll('i[data-ic]').forEach(e=>{const s=icSvg(e.dataset.ic);if(s)e.outerHTML=s;else e.removeAttribute('data-ic')});
@@ -455,7 +486,7 @@ const kAge=()=>(KIDS[kid]||{}).age||5;
 const lvB=(n,a=3)=>kAge()>=a||(stars[kid]||0)>n;
 function buildKids(){Object.keys(KIDS).forEach(k=>delete KIDS[k]);(PROF||[]).forEach((p,i)=>{KIDS[p.id]={n:p.n,age:p.age,e:p.e,c:PCOL[p.c%PCOL.length],kf:PKF[p.c%PKF.length],acts:actsFor(p.age)}})}
 buildKids();
-const ACTS={inglesp:['🇬🇧','Inglés','Hello! Escucha y toca'],caras:['😠','Haz la cara','Pon la cara enfadada'],sumas:['➕','Sumas y restas','Hasta 100'],laberinto:['🌀','Laberintos','Lleva al pollito a casa'],espejo:['↔️','Espejo','Lados, giros y letras'],formas:['🔺','Formas','Encaja cada pieza'],sonidos:['👂','¿Quién hace…?','Adivina por el sonido'],cuerpo:['👃','Mi cara','¿Dónde está la nariz?'],escondite:['🙈','Escondite','¿Dónde se ha escondido?'],grande:['🐘','Grande y pequeño','¿Cuál es el grande?'],escribir:['📝','Escribir','Reto que se adapta'],xilofono:['🎹','Xilófono','Toca la música'],pintar:['🖍️','Pintar','Dibuja con el dedo'],emociones:['😊','Emociones','¿Cómo se siente?'],trazar:['✏️','Trazar','Letras y números'],silabas:['👏','Palmadas','Cuenta las sílabas'],mezclas:['🧪','Mezclar colores','¿Qué color sale?'],diferente:['🔍','El diferente','Encuentra el raro'],secuencias:['🔁','Secuencias','¿Qué viene ahora?'],ingles:['🇬🇧','Inglés','Escucha y toca'],globos:['🎈','Globos','Explota los de un color'],animales:['🐮','Animales','Toca y escucha'],colores:['🎨','Colores','¿Dónde está el rojo?'],burbujas:['🫧','Burbujas','Explota y cuenta'],letras:['🔤','Letras','¿Con qué letra empieza?'],contar:['🔢','Contar','Hasta 200'],memoria:['🃏','Parejas','Memoria']};
+const ACTS={duoreto:['🤝','Reto a dúo','Cada uno su reto, un tarro para los dos'],duomemo:['🃏','Memoria por turnos','Parejas: ahora tú, ahora yo'],duoglobos:['🎈','Globos a dúo','Cada uno explota su color'],inglesp:['🇬🇧','Inglés','Hello! Escucha y toca'],caras:['😠','Haz la cara','Pon la cara enfadada'],sumas:['➕','Sumas y restas','Hasta 100'],laberinto:['🌀','Laberintos','Lleva al pollito a casa'],espejo:['↔️','Espejo','Lados, giros y letras'],formas:['🔺','Formas','Encaja cada pieza'],sonidos:['👂','¿Quién hace…?','Adivina por el sonido'],cuerpo:['👃','Mi cara','¿Dónde está la nariz?'],escondite:['🙈','Escondite','¿Dónde se ha escondido?'],grande:['🐘','Grande y pequeño','¿Cuál es el grande?'],escribir:['📝','Escribir','Reto que se adapta'],xilofono:['🎹','Xilófono','Toca la música'],pintar:['🖍️','Pintar','Dibuja con el dedo'],emociones:['😊','Emociones','¿Cómo se siente?'],trazar:['✏️','Trazar','Letras y números'],silabas:['👏','Palmadas','Cuenta las sílabas'],mezclas:['🧪','Mezclar colores','¿Qué color sale?'],diferente:['🔍','El diferente','Encuentra el raro'],secuencias:['🔁','Secuencias','¿Qué viene ahora?'],ingles:['🇬🇧','Inglés','Escucha y toca'],globos:['🎈','Globos','Explota los de un color'],animales:['🐮','Animales','Toca y escucha'],colores:['🎨','Colores','¿Dónde está el rojo?'],burbujas:['🫧','Burbujas','Explota y cuenta'],letras:['🔤','Letras','¿Con qué letra empieza?'],contar:['🔢','Contar','Hasta 200'],memoria:['🃏','Parejas','Memoria']};
 const ANIM=[['🐮','La vaca','muuuu'],['🐶','El perro','guau guau'],['🐱','El gato','miau'],['🐷','El cerdito','oinc oinc'],['🐑','La oveja','beeee'],['🐸','La rana','croac croac'],['🦆','El pato','cua cua'],['🦁','El león','grrrr'],['🐔','La gallina','co co co'],['🐴','El caballo','iiiiih'],['🐝','La abeja','bzzzz'],['🐘','El elefante','pruuu']];
 const COL=[['rojo','#e53935'],['azul','#1e88e5'],['amarillo','#fdd835'],['verde','#43a047'],['naranja','#fb8c00'],['morado','#8e24aa'],['rosa','#f06292']];
 const WORDS=[['🍎','MANZANA'],['🐻','OSO'],['☀️','SOL'],['🐟','PEZ'],['🏠','CASA'],['🌙','LUNA'],['🐢','TORTUGA'],['🍌','PLÁTANO'],['🦋','MARIPOSA'],['🚗','COCHE'],['🐘','ELEFANTE'],['⭐','ESTRELLA'],['🐭','RATÓN'],['🍇','UVAS'],['🦒','JIRAFA'],['☁️','NUBE'],['🐝','ABEJA'],['🎈','GLOBO'],['🦆','PATO'],['🍕','PIZZA'],['🐰','CONEJO'],['🥛','LECHE'],['🦷','DIENTE'],['🔥','FUEGO']];
@@ -466,7 +497,7 @@ const NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nue
 
 /* ---------- estrellas ---------- */
 const store={get(k){try{return +localStorage.getItem('pq_'+k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem('pq_'+k,v)}catch(e){}}};
-let roundLock=false,holdTill=0;const FREE=new Set(['burbujas','xilofono','pintar','animales']);const lockFor=ms=>{holdTill=Math.max(holdTill,Date.now()+ms)};
+let roundLock=false,holdTill=0;const FREE=new Set(['burbujas','xilofono','pintar','animales','duoreto','duomemo','duoglobos']);const lockFor=ms=>{holdTill=Math.max(holdTill,Date.now()+ms)};
 let kid=null,act=null,stars={},timers=[];const loadStars=()=>Object.keys(KIDS).forEach(k=>stars[k]=store.get(k));loadStars();
 function star(){if(!FREE.has(act))roundLock=true;if(AUTO[act]&&!FREE.has(act))lvChip(AUTO[act].res(qOv??(miss===0?2:miss===1?1:0)));mood('happy');stars[kid]=(stars[kid]||0)+1;store.set(kid,stars[kid]);$('#nst').textContent=stars[kid];win();confetti(stars[kid]%5===0?70:26);if(stars[kid]%5===0)setTimeout(()=>say('¡Bravo '+KIDS[kid].n+'! ¡Ya tienes '+stars[kid]+' estrellas!'),700)}
 function confetti(n){const cs=['#FFE5A3','#BFDFF5','#DCCEF4','#D1EBD8','#FAD8C4','#F4CBDC'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.background=cs[i%6];d.style.left=(innerWidth/2)+'px';d.style.top=(innerHeight/2)+'px';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${(Math.random()-.5)*innerWidth}px,${(Math.random()-.7)*innerHeight}px) rotate(${R(720)}deg)`;d.style.opacity=0});setTimeout(()=>d.remove(),1500)}}
@@ -952,6 +983,69 @@ function setNameWord(){if(!NAMEW)return;const K=KIDS[kid];NAMEW[0]=NAMEW0[0];NAM
   if(up.length>=2&&up.length<=10){NAMEW[0]=K.e;NAMEW[1]=up}}
 function useKid(k){kid=k;loadAD();setNameWord()}
 
+
+/* ---------- juegos dobles: dos niños a la vez ---------- */
+let DUO=[],dSel=[];
+const DUOAD=mkAd('pq_g_duo',6,byAge([0,1,2,3,4,5]));
+const asKid=(id,f)=>{const pk=kid;kid=id;try{return f()}finally{kid=pk}};
+const KD=()=>DUO.map(id=>KIDS[id]);
+function pickDuo(){const ok=dSel.filter(id=>KIDS[id]);dSel=PROF.length===2?PROF.map(p=>p.id):ok.length===2?ok:PROF.slice(0,2).map(p=>p.id);renderDuo();say('Juegos para dos. ¡A jugar juntos!');$('#acts').scrollIntoView({behavior:'smooth'})}
+function renderDuo(){const ready=dSel.length===2;$('#actsT').textContent=ready?'Juegos dobles: '+dSel.map(id=>KIDS[id].n).join(' y '):'Juegos dobles';
+  $('#actsG').innerHTML=(PROF.length>2?`<div class="dsels"><p>¿Quiénes juegan? Elige dos</p>${PROF.map(p=>`<button class="dsel${dSel.includes(p.id)?' on':''}" data-id="${p.id}">${p.e} ${esc(p.n)}</button>`).join('')}</div>`:'')+
+    ['duoreto','duomemo','duoglobos'].map((a,i)=>`<button class="act${ready?'':' off'}" data-a="${a}" style="--f:${TINT[i%TINT.length]}"><span class="i"><i data-ic="${a}"></i></span><span><b>${ACTS[a][1]}</b><span>${ACTS[a][2]}</span></span></button>`).join('');
+  $('#actsG').querySelectorAll('.dsel').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(dSel.includes(id))dSel=dSel.filter(x=>x!==id);else{dSel.push(id);if(dSel.length>2)dSel.shift()}pop();renderDuo()});
+  $('#actsG').querySelectorAll('.act[data-a]').forEach(b=>b.onclick=()=>{lockOn();startDuo(b.dataset.a)});$('#acts').classList.add('on');$('#acts').style.setProperty('--k','#C9B5EE');$('#acts').style.setProperty('--kf','#C4B0F0');ctx()}
+function startDuo(a){DUO=dSel.slice();const [A,B]=KD();useKid(DUO[0]);act=a;clear();$('#who').textContent=A.n+' y '+B.n;$('#who').style.background=`linear-gradient(90deg,${A.c},${B.c})`;dStars();show('play');G[a]();lvChip()}
+const dStars=()=>$('#nst').textContent=DUO.reduce((t,id)=>t+(stars[id]||0),0);
+const dStar=id=>{stars[id]=(stars[id]||0)+1;store.set(id,stars[id]);dStars()};
+
+/* preguntas según el nivel de cada niño */
+const DPOOL=['🐶','🐱','🐮','🐷','🐸','🐟','🍎','🍌','⭐','🚗','🎈','🌸'];
+function dQ(lv){const sh=shuf,num=n=>({h:String(n),v:n});
+  if(lv<=1){const col=R(2),k=lv===0?2:3;let pool=col?pickN(COL,k).map(c=>({h:`<span class="sw" style="background:${c[1]}"></span>`,v:c[0]})):pickN(DPOOL,k).map(e=>({h:e,v:e}));const t=pool[0];return{q:'Busca el igual',tg:t.h,opts:sh(pool),ans:t.v}}
+  if(lv===2){const n=1+R(5),e=pick(DPOOL),o=sh([n,...pickN([1,2,3,4,5,6].filter(x=>x!==n),2)]);return{q:'¿Cuántos hay?',tg:e.repeat(n),opts:o.map(num),ans:n}}
+  if(lv===3){const a=1+R(4),b=1+R(4),e=pick(DPOOL),n=a+b,o=sh([n,...pickN([2,3,4,5,6,7,8].filter(x=>x!==n),2)]);return{q:'¿Cuántos son?',tg:`<span style="font-size:.55em">${e.repeat(a)} + ${e.repeat(b)}</span>`,opts:o.map(num),ans:n}}
+  if(lv===4){const sum=R(2),a=sum?1+R(8):3+R(7),b=sum?1+R(10-a):1+R(a-1),n=sum?a+b:a-b,o=new Set([n]);while(o.size<4){const x=n+R(5)-2;if(x>=0&&x<=12)o.add(x)}return{q:'¿Cuánto es?',tg:a+(sum?' + ':' − ')+b,opts:sh([...o]).map(num),ans:n}}
+  const kind=R(3);if(kind===2){const st=2+R(3),a0=R(6),seq=[0,1,2,3].map(i=>a0+i*st),h=1+R(2),n=seq[h],o=new Set([n]);while(o.size<4){const x=n+R(5)-2;if(x>=0)o.add(x)}return{q:'¿Qué número falta?',tg:seq.map((x,i)=>i===h?'?':x).join(' · '),opts:sh([...o]).map(num),ans:n}}
+  const sum=kind===0,a=sum?3+R(12):8+R(12),b=sum?2+R(Math.min(9,20-a)):2+R(Math.min(9,a-1)),n=sum?a+b:a-b,o=new Set([n]);while(o.size<4){const x=n+R(5)-2;if(x>=0)o.add(x)}return{q:'¿Cuánto es?',tg:a+(sum?' + ':' − ')+b,opts:sh([...o]).map(num),ans:n}}
+
+G.duoreto=()=>{const ids=DUO,K=KD(),GOAL=10;let jar=0;
+  S().innerHTML=`<div class="duo"><div class="half top" style="background:${K[1].c}" data-s="1"></div><div class="jar">${'<i></i>'.repeat(GOAL)}</div><div class="half" style="background:${K[0].c}" data-s="0"></div></div>`;
+  const halves=[S().querySelector('[data-s="0"]'),S().querySelector('[data-s="1"]')],jarEl=[...S().querySelectorAll('.jar i')];
+  const side=si=>{const h=halves[si],id=ids[si],lv=asKid(id,()=>DUOAD.st.lv),Q=dQ(lv);let miss=0,busy=false;
+    h.innerHTML=`<span class="tag">${K[si].e} ${esc(K[si].n)}</span><p class="dq">${Q.q}</p><div class="tg">${Q.tg}</div><div class="dops">${Q.opts.map((o,i)=>`<button class="dop" data-i="${i}">${o.h}</button>`).join('')}</div>`;
+    h.querySelectorAll('.dop').forEach(b=>b.onclick=()=>{if(busy)return;const o=Q.opts[b.dataset.i];
+      if(o.v===Q.ans){busy=true;fx(b,'boing');tone(si?988:784,.12,'triangle',.18);mood('happy');dStar(id);asKid(id,()=>DUOAD.res(miss===0?2:miss===1?1:0));
+        if(jar<GOAL){jarEl[jar].textContent=K[si].e;fx(jarEl[jar],'boing');jar++}
+        if(jar===GOAL){confetti(120);win();say('¡Tarro lleno! ¡Lo habéis conseguido juntos, '+K[0].n+' y '+K[1].n+'!');later(G.duoreto,4200)}else later(()=>side(si),900)}
+      else{miss++;fx(b,'wig');tone(220,.15,'sine',.15);busy=true;later(()=>busy=false,600)}})};
+  side(0);side(1);
+  say('¡Reto a dúo! Cada uno resuelve su reto. Entre los dos, llenad el tarro.')};
+
+G.duomemo=()=>{const ids=DUO,K=KD(),young=Math.min(K[0].age,K[1].age),np=young<=3?4:young===4?5:6,set=pickN(ANIM,np),deck=shuf([...set,...set]),sc=[0,0];let t=0,open=[],busy=false,done=0;
+  S().innerHTML=`<div class="dm"><span class="turn"></span><div class="mem">${deck.map((a,i)=>`<button class="card" data-i="${i}" aria-label="carta"></button>`).join('')}</div><div class="score">${K.map((k,i)=>`<span>${k.e} ${esc(k.n)}: <b id="dsc${i}">0</b></span>`).join('')}</div></div>`;
+  const tu=S().querySelector('.turn'),setT=(sp)=>{tu.innerHTML=`${K[t].e} Le toca a ${esc(K[t].n)}`;tu.style.background=K[t].c;fx(tu,'boing');if(sp)say(sp)};setT();
+  S().querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(busy||c.classList.contains('up')||c.classList.contains('ok'))return;const a=deck[c.dataset.i];c.classList.add('up');c.textContent=a[0];pop();open.push(c);
+    if(open.length===2){busy=true;const [x,y]=open;
+      if(deck[x.dataset.i]===deck[y.dataset.i]){later(()=>{x.classList.add('ok');y.classList.add('ok');sc[t]++;S().querySelector('#dsc'+t).textContent=sc[t];open=[];busy=false;
+        if(++done===np){ids.forEach(dStar);confetti(120);win();say('¡Todas las parejas! '+K[0].n+' tiene '+NUM[sc[0]]+' y '+K[1].n+' tiene '+NUM[sc[1]]+'. ¡Muy bien los dos!');later(G.duomemo,5500)}
+        else setT('¡Pareja! '+K[t].n+' sigue.')},400)}
+      else later(()=>{[x,y].forEach(k=>{k.classList.remove('up');k.textContent=''});open=[];t=1-t;busy=false;setT('Le toca a '+K[t].n+'.')},1100)}});
+  say('Memoria por turnos. Empieza '+K[0].n+'.')};
+
+G.duoglobos=()=>{const ids=DUO,K=KD(),young=Math.min(K[0].age,K[1].age),need=young<=3?5:8,sp=young<=3?.6:.9,pc=pickN(COL,2),cnt=[0,0];let last=0,done=false;const bs=[];
+  S().innerHTML=`<div class="dg">${[0,1].map(i=>`<div class="gbar b${i+1}" style="background:${K[i].c}"><span class="sw" style="background:${pc[i][1]}"></span>${K[i].e} ${esc(K[i].n)}<span class="pips">${'<i></i>'.repeat(need)}</span></div>`).join('')}</div>`;
+  const box=S().querySelector('.dg'),pips=[0,1].map(i=>[...box.querySelectorAll('.b'+(i+1)+' .pips i')]);
+  const rm=b=>{b.remove();bs.splice(bs.indexOf(b),1)};
+  const add=()=>{const w=cnt[0]>=need?1:cnt[1]>=need?0:R(2),c=pc[w],z=80+R(36),b=document.createElement('button');b.className='glo';b.setAttribute('aria-label','globo '+c[0]);
+    b.style.cssText=`width:${z}px;height:${z*1.2}px;left:${R(Math.max(1,box.clientWidth-z))}px;top:${box.clientHeight}px;--c:${c[1]}`;b.y=box.clientHeight;b.v=sp*(.7+Math.random()*.6);b.ph=Math.random()*6;
+    b.onpointerdown=()=>{if(done)return;rm(b);pop();if(cnt[w]<need){pips[w][cnt[w]].style.background=c[1];cnt[w]++;tone(w?988:784,.1,'triangle',.15);if(cnt[w]===need){dStar(ids[w]);say('¡'+K[w].n+' lo ha conseguido!')}}
+      if(cnt[0]>=need&&cnt[1]>=need){done=true;confetti(120);win();later(()=>say('¡Todos los globos! ¡Bravo, '+K[0].n+' y '+K[1].n+'!'),900);later(()=>{cancelAnimationFrame(raf);G.duoglobos()},4500)}};
+    box.appendChild(b);bs.push(b)};
+  const loop=tm=>{if(!done&&tm-last>800&&bs.length<8){add();last=tm}bs.slice().forEach(b=>{b.y-=b.v;b.style.top=b.y+'px';b.style.transform=`translateX(${Math.sin(tm/800+b.ph)*12}px)`;if(b.y<-200)rm(b)});raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  sayQ([[K[0].n+', los globos '+pc[0][0]+'.','es'],[K[1].n+', los globos '+pc[1][0]+'.','es'],['¡A explotar!','es']])};
+
 /* ---------- mascota, escuchar y pistas ---------- */
 let capture=false,intro=null,miss=0,qOv=null;
 Object.keys(G).forEach(k=>{const f=G[k];G[k]=()=>{capture=true;miss=0;qOv=null;roundLock=false;lockFor(350);f();capture=false}});
@@ -997,7 +1091,8 @@ const esc=t=>String(t).replace(/[<&>"]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;',
 const ageTxt=a=>a<=3?'tocar y escuchar':a===4?'formas, letras y números':'letras, números y retos';
 function renderKids(){const el=$('#kids');el.classList.toggle('one',(PROF||[]).length===1);
   el.innerHTML=(PROF||[]).map((p,i)=>`<button class="kid" data-k="${p.id}" style="background:${KIDS[p.id].c}"><span class="face" style="animation-delay:${-i*1.1}s">${p.e}</span><b>${esc(p.n)}</b><small>${p.age} años · ${ageTxt(p.age)}</small></button>`).join('');
-  el.querySelectorAll('.kid').forEach(b=>b.onclick=()=>pickKid(b.dataset.k));$('#acts').classList.remove('on')}
+  el.querySelectorAll('.kid').forEach(b=>b.onclick=()=>pickKid(b.dataset.k));$('#acts').classList.remove('on');$('#duoB').hidden=(PROF||[]).length<2}
+$('#duoB').onclick=()=>{kid=null;pickDuo()};
 renderKids();
 
 /* ---------- perfiles: alta la primera vez y edición desde Ajustes ---------- */
