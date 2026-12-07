@@ -1174,9 +1174,9 @@ const YMP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 let yLMp=null;
 const yLoad=()=>yLMp||(yLMp=(async()=>{const {PoseLandmarker:PL,FilesetResolver:FR}=await import(YMP+'/vision_bundle.mjs');const fs=await FR.forVisionTasks(YMP+'/wasm');
   const o=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1});
-  try{return await PL.createFromOptions(fs,o('GPU'))}catch(e){return await PL.createFromOptions(fs,o('CPU'))}})().catch(e=>{yLMp=null;throw e}));
+  return await PL.createFromOptions(fs,o('CPU'))})().catch(e=>{yLMp=null;throw e}));
 async function yCam(){if(yS.stream)return;const tok=yS.tok;
-  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
   if(tok!==yS.tok){s.getTracks().forEach(t=>t.stop());throw new Error('cancel')}
   yS.stream=s;const v=yS.video||(yS.video=document.createElement('video'));v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.className='yvid';v.srcObject=s;await v.play()}
 function yBody(c,P,w,ok,sil){c.lineCap=c.lineJoin='round';
@@ -1198,7 +1198,7 @@ G.yoga=()=>{cancelAnimationFrame(raf);
     if(!vw||!W){raf=requestAnimationFrame(loop);return}
     const s=Math.max(W/vw,H/vh),dx=(W-vw*s)/2,dy=(H-vh*s)/2;
     c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(v,dx,dy,vw*s,vh*s);c.restore();c.fillStyle='rgba(255,249,239,.22)';c.fillRect(0,0,W,H);
-    if(v.currentTime!==yS.vt){yS.vt=v.currentTime;let r=null;try{r=yS.lm.detectForVideo(v,now)}catch(e){}
+    if(yS.lm&&v.currentTime!==yS.vt){yS.vt=v.currentTime;let r=null;try{r=yS.lm.detectForVideo(v,now)}catch(e){}
       const lm=r&&r.landmarks&&r.landmarks[0];
       if(lm){const p={};for(const k in YI){const q=lm[YI[k]];p[k]=[W-(dx+q.x*vw*s),dy+q.y*vh*s]}
         if(yS.sm)for(const k in p)p[k]=[yS.sm[k][0]*.5+p[k][0]*.5,yS.sm[k][1]*.5+p[k][1]*.5];
@@ -1209,13 +1209,17 @@ G.yoga=()=>{cancelAnimationFrame(raf);
     if(u)yBody(c,m?m.u:u,unit*.045,m?m.ok:null,false);
     let msg;
     if(done)msg='¡Muy bien!';
+    else if(!yS.lm)msg='Ponte como la silueta…';
     else{hold=m&&m.all?hold+dt:Math.max(0,hold-dt*1.5);
       if(!u)msg='Ponte delante de la cámara';else if(!u.vis)msg='Aléjate un poco, que se te vea entero';else if(m.all)msg='¡Así! Aguanta…';else if(!m.spread)msg='Abre más las piernas';else msg=m.n>=YJ.length-2?'¡Casi! Mira lo rosa':'Copia la silueta';
       if(hold>=HOLD){done=true;msg='¡Muy bien!';star();say('¡Muy bien! ¡Lo has hecho genial!');later(G.yoga,3400)}}
     const me=$('#ymsg');if(me.textContent!==msg)me.textContent=msg;$('#yfill').style.width=(done?100:Math.min(100,hold/HOLD*100))+'%';
     raf=requestAnimationFrame(loop)};
-  Promise.all([yCam(),yLoad()]).then(([,lm])=>{if(tok!==yS.tok||!$('#ycv'))return;yS.lm=lm;S().appendChild(yS.video);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)})
-    .catch(e=>{console.warn('yoga',e);if(tok!==yS.tok||e.message==='cancel'||!$('#yerr'))return;$('#ymsg').textContent='';$('#yerr').hidden=false;$('#yre').onclick=()=>{yStop();yS.i--;G.yoga()}})};
+  const fail=e=>{console.warn('yoga',e);if(tok!==yS.tok||e.message==='cancel'||!$('#yerr'))return;$('#ymsg').textContent='';const cam=/NotAllowed|NotFound|NotReadable|Security/.test(e&&e.name||''),ps=$('#yerr').querySelectorAll('p');ps[0].textContent=cam?'Hace falta la cámara':'No se ha podido cargar';ps[1].textContent=cam?'Un mayor tiene que dar permiso a la cámara en el navegador.':'Mira que haya internet y prueba otra vez.';$('#yerr').hidden=false;$('#yre').onclick=()=>{yStop();yS.i--;G.yoga()}};
+  yLoad().then(lm=>{yS.lm=lm}).catch(fail);
+  yCam().then(()=>{if(tok!==yS.tok||!$('#ycv'))return;S().appendChild(yS.video);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}).catch(fail)};
+/* el detector se descarga en segundo plano al abrir la app, para que el juego arranque al momento */
+setTimeout(()=>{if('mediaDevices' in navigator)yLoad().catch(()=>{})},2500);
 
 /* ---------- mascota, escuchar y pistas ---------- */
 let capture=false,intro=null,miss=0,qOv=null;
