@@ -164,6 +164,11 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .cas .scene{position:relative;flex:1;width:min(620px,100%);min-height:0;border-radius:28px;overflow:hidden;box-shadow:inset 0 -10px 0 rgba(56,68,85,.08),var(--shadow);transition:filter 1.2s}
 .cas .scene::after{content:'';position:absolute;inset:0;background:rgba(70,64,110,.28);pointer-events:none;transition:opacity 1.2s;opacity:0}.cas .scene.zz::after{opacity:1}.cas .scene.zz .bigb{filter:grayscale(1)}
 .cas .gems,.cas .it,.cas .find,.cas .seqd{z-index:2}.cas .zzz{z-index:2}
+.cas .bgi{position:absolute;inset:0;background:center 30%/cover no-repeat;transition:filter 1.4s,transform 6s ease-out;transform:scale(1.04)}
+.cas .scene.zz .bgi{filter:grayscale(.85) brightness(.8) blur(.5px)}.cas .scene:not(.zz) .bgi{transform:scale(1)}
+.cas .scene.pic::after{background:rgba(40,36,80,.25)}
+.cas .scene.pic .gems{width:min(250px,60%);bottom:4%;gap:12px}
+.cas .scene.pic .it{background:rgba(255,255,255,.72);box-shadow:0 3px 8px rgba(56,68,85,.18)}
 .cas .scene .bigb{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(70px,22vw,130px);line-height:1;opacity:.35;pointer-events:none}
 .cas .zzz{position:absolute;right:10%;top:6%;font-size:34px;animation:bob 2.2s ease-in-out infinite;pointer-events:none}.cas .scene:not(.zz) .zzz{display:none}
 .cas .gems{position:absolute;left:0;right:0;bottom:6%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px);width:min(340px,82%);margin:auto}
@@ -1283,10 +1288,10 @@ G.ocacaperu=()=>ocaGame('ocacaperu');G.ocacerdos=()=>ocaGame('ocacerdos');
 /* ---------- el castillo dormido: aventura cooperativa en 4 escenas ---------- */
 const CAS_IT={'🦄':'el unicornio','🐉':'el dragón','🧚':'el hada','🦉':'el búho','🍄':'la seta','🔮':'la bola mágica','🗝️':'la llave','🪄':'la varita','⭐':'la estrella','🌙':'la luna','🐸':'la rana','🌈':'el arcoíris','🧙':'el mago','💎':'el diamante','🛡️':'el escudo','🌹':'la rosa','🧸':'el osito','🔔':'la campana','🍰':'la tarta','🪞':'el espejo','🐭':'el ratón','🦋':'la mariposa','🕯️':'la vela','👑':'la corona','🫖':'la tetera','🎺':'la trompeta'};
 const CAS_SC=[
-  {ic:'🚪',n:'la puerta',bg:'linear-gradient(#DCCEF4,#F4CBDC)',big:'🏰',type:'simon',intro:'¡Oh, no! Un hechizo ha dormido el castillo. Para abrir la puerta, repetid juntos la canción de las gemas mágicas.',wake:'¡La puerta se ha despertado! ¡Ya podemos entrar!'},
+  {ic:'🚪',n:'la puerta',img:'img/cas-puerta.webp',bg:'linear-gradient(#DCCEF4,#F4CBDC)',big:'🏰',type:'simon',intro:'¡Oh, no! Un hechizo ha dormido el castillo. Para abrir la puerta, repetid juntos la canción de las gemas mágicas.',wake:'¡La puerta se ha despertado! ¡Ya podemos entrar!'},
   {ic:'🌹',n:'el jardín',bg:'linear-gradient(#BFDFF5 0 35%,#B9E3A6 35%)',big:'🌳',type:'find',pool:['🦄','🧚','🦉','🍄','🐸','🌈','🦋','🌹','⭐','🔮','🪄','🗝️','🐭','🌙'],intro:'El jardín encantado está dormido. Buscad las cosas mágicas para despertarlo.',wake:'¡Las flores se han despertado!'},
   {ic:'🔔',n:'la torre',bg:'linear-gradient(#E3F1FC,#C9B5EE)',big:'🔔',type:'simon',plus:1,intro:'Subimos a la torre. La campana necesita una canción más larga. ¡Escuchad bien!',wake:'¡Ding, dong! ¡La torre se ha despertado!'},
-  {ic:'👑',n:'el salón del trono',bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🔔','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
+  {ic:'👑',n:'el salón del trono',img:'img/cas-trono.webp',y0:52,bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🔔','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
 const GEMS=[['#F7A8A8',523,'roja'],['#A9CDF0',659,'azul'],['#B9E3A6',784,'verde'],['#FFE08A',988,'amarilla']];
 G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord.map(i=>K0[i]),young=K[0].age,old=K[1].age;let sc=0,busy=true;
   S().innerHTML=`<div class="cas"><div class="parts">${CAS_SC.map(x=>`<span>${x.ic}</span>`).join('')}</div><span class="turn"></span><div class="scene zz"></div><p class="msg"></p></div>`;
@@ -1295,11 +1300,11 @@ G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord
   const both=txt=>{tu.innerHTML=`${K[0].e} ${K[1].e} ${esc(txt)}`;tu.style.background=`linear-gradient(90deg,${K[0].c},${K[1].c})`};
   const wake=()=>{const S0=CAS_SC[sc];busy=true;scn.classList.remove('zz');parts[sc].classList.remove('now');parts[sc].classList.add('on');ids.forEach(dStar);confetti(110);win();both('¡Muy bien, equipo!');msg.textContent=S0.wake;say(S0.wake);
     later(()=>{sc++;if(sc<CAS_SC.length)scene();else final()},4200)};
-  const final=()=>{scn.style.background='linear-gradient(#FFE5A3,#F4CBDC)';scn.innerHTML=`<div class="bigb" style="opacity:1;top:14%">🏰</div><div class="it" style="left:30%;top:68%;font-size:64px">👑</div><div class="it" style="left:70%;top:68%;font-size:64px">🌈</div>`;
+  const final=()=>{scn.className='scene pic';scn.innerHTML=`<div class="bgi" style="background-image:url(img/cas-fin.webp)"></div><div class="it" style="left:28%;top:80%;font-size:64px">👑</div><div class="it" style="left:72%;top:80%;font-size:64px">🌈</div>`;
     both('¡Castillo despierto!');msg.innerHTML='';const b=document.createElement('button');b.className='endb';b.textContent='Otra aventura';b.onclick=()=>{pop();G.castillo()};msg.appendChild(b);confetti(180);win();
     say('¡Lo habéis conseguido! El castillo entero se ha despertado. ¡Gracias, '+K[0].n+' y '+K[1].n+'! Sois un equipo mágico.')};
-  const scene=()=>{const S0=CAS_SC[sc];parts.forEach((p,i)=>p.classList.toggle('now',i===sc));scn.className='scene zz';scn.style.background=S0.bg;
-    scn.innerHTML=`<div class="bigb">${S0.big}</div><span class="zzz">💤</span>`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
+  const scene=()=>{const S0=CAS_SC[sc];parts.forEach((p,i)=>p.classList.toggle('now',i===sc));scn.className='scene zz'+(S0.img?' pic':'');scn.style.background=S0.bg;
+    scn.innerHTML=(S0.img?`<div class="bgi" style="background-image:url(${S0.img})"></div>`:`<div class="bigb">${S0.big}</div>`)+`<span class="zzz">💤</span>`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
     later(()=>S0.type==='simon'?simon(S0):findG(S0),sc===0?6200:5200)};
   /* gemas: Pipo canta, y el equipo repite tocando por turnos */
   const simon=S0=>{const len=(young<=3?3:old>=6?5:4)+(S0.plus||0),seq=Array.from({length:len},()=>R(4));let pos=0,fails=0;
@@ -1318,9 +1323,9 @@ G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord
     play()};
   /* buscar y encontrar: por turnos, el pequeño busca cosas grandes y la mayor cosas pequeñas entre más objetos */
   const findG=S0=>{const n=Math.min(S0.pool.length,young<=3?9:12)+(old>=6?2:0),items=pickN(S0.pool,Math.min(S0.pool.length,n));
-    const cols=4,rows=Math.ceil(items.length/cols),cells=shuf(Array.from({length:cols*rows},(_,i)=>i)).slice(0,items.length);
+    const cols=S0.y0?5:4,rows=Math.ceil(items.length/cols),cells=shuf(Array.from({length:cols*rows},(_,i)=>i)).slice(0,items.length);
     const tg=pickN(items,4),bigT=new Set([tg[0],tg[2]]);if(old<=3)tg.forEach(e=>bigT.add(e));
-    scn.insertAdjacentHTML('beforeend',items.map((e,i)=>{const c=cells[i],x=(c%cols+.5)/cols*100+(R(9)-4),y=12+(Math.floor(c/cols)+.5)/rows*70+(R(7)-3),fs=bigT.has(e)?'clamp(54px,14vw,80px)':tg.includes(e)?'clamp(28px,7vw,38px)':`clamp(${36+R(12)}px,${10+R(3)}vw,${50+R(14)}px)`;
+    scn.insertAdjacentHTML('beforeend',items.map((e,i)=>{const c=cells[i],x=(c%cols+.5)/cols*100+(R(9)-4),y=(S0.y0||12)+(Math.floor(c/cols)+.5)/rows*(S0.y0?(88-S0.y0):70)+(R(7)-3),fs=bigT.has(e)?'clamp(54px,14vw,80px)':tg.includes(e)?'clamp(28px,7vw,38px)':`clamp(${36+R(12)}px,${10+R(3)}vw,${50+R(14)}px)`;
       return `<button class="it" data-e="${e}" style="left:${x}%;top:${y}%;font-size:${fs}" aria-label="${CAS_IT[e]||''}">${e}</button>`}).join('')+'<div class="find"></div>');
     const fb=scn.querySelector('.find');let k=0,hintT=0;
     const ask=()=>{const kk=K[k%2],e=tg[k],tx=kk.n+', busca '+(CAS_IT[e]||'esto')+'.';who(kk,'Busca '+kk.n);fb.innerHTML=`<b>${e}</b> ${esc(CAS_IT[e]||'')}`;say(tx);busy=false;
