@@ -169,6 +169,9 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .cas .scene.pic::after{background:rgba(60,50,110,.16)}
 .cas .scene.pic .gems{width:min(250px,60%);bottom:4%;gap:12px}
 .cas .scene.pic .it{background:rgba(255,255,255,.72);box-shadow:0 3px 8px rgba(56,68,85,.18)}
+.cas .roy{position:absolute;left:0;right:0;margin:0 auto;top:13%;height:42%;max-width:86%;object-fit:contain;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(56,68,85,.25));transition:filter 1.4s}
+.cas .scene.zz .roy{filter:grayscale(.35) brightness(.92) drop-shadow(0 6px 6px rgba(56,68,85,.25))}
+.cas .roy.boing{animation:boing .6s}
 .cas .scene .bigb{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(70px,22vw,130px);line-height:1;opacity:.35;pointer-events:none}
 .cas .zzz{position:absolute;right:10%;top:6%;font-size:34px;animation:bob 2.2s ease-in-out infinite;pointer-events:none}.cas .scene:not(.zz) .zzz{display:none}
 .cas .gems{position:absolute;left:0;right:0;bottom:6%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px);width:min(340px,82%);margin:auto}
@@ -428,7 +431,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
   </div>
   <div class="tip voz"><b>Bloquear el móvil</b><button id="lhOpen" style="min-height:48px;border-radius:14px;background:var(--pipo);font-weight:900">Ver cómo bloquear el móvil</button></div>
   <div class="tip"><b>Para salir:</b> mantén pulsado el candado 2 segundos y resuelve la multiplicación.<br><b>Bloqueo total del móvil:</b> en iPhone activa <b>Acceso guiado</b> (Ajustes › Accesibilidad, luego triple clic en el botón lateral). En Android usa <b>Fijar aplicación</b> (Ajustes › Seguridad). Así ni el botón de inicio les saca.</div>
-  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.31 (castillo en acuarela).</div>
+  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.32 (castillo en acuarela).</div>
 </section>
 
 <style>
@@ -1291,20 +1294,20 @@ const CAS_SC=[
   {ic:'🚪',n:'la puerta',img:'img/cas-puerta.webp',bg:'linear-gradient(#DCCEF4,#F4CBDC)',big:'🏰',type:'simon',intro:'¡Oh, no! Un hechizo ha dormido el castillo. Para abrir la puerta, repetid juntos la canción de las gemas mágicas.',wake:'¡La puerta se ha despertado! ¡Ya podemos entrar!'},
   {ic:'🌹',n:'el jardín',img:'img/cas-jardin.webp?v2',y0:44,bg:'linear-gradient(#BFDFF5 0 35%,#B9E3A6 35%)',big:'🌳',type:'find',pool:['🦄','🧚','🦉','🍄','🐸','🌈','🦋','🌹','⭐','🔮','🪄','🗝️','🐭','🌙'],intro:'El jardín encantado está dormido. Buscad las cosas mágicas para despertarlo.',wake:'¡Las flores se han despertado!'},
   {ic:'🔔',n:'la torre',img:'img/cas-torre.webp',bg:'linear-gradient(#E3F1FC,#C9B5EE)',big:'🔔',type:'simon',plus:1,intro:'Subimos a la torre. La campana necesita una canción más larga. ¡Escuchad bien!',wake:'¡Ding, dong! ¡La torre se ha despertado!'},
-  {ic:'👑',n:'el salón del trono',img:'img/cas-trono.webp',y0:52,bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🔔','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
+  {ic:'👑',n:'el salón del trono',img:'img/cas-trono.webp',roy:'img/cas-reyes-dormidos.webp',y0:54,bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🔔','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
 const GEMS=[['#F7A8A8',523,'roja'],['#A9CDF0',659,'azul'],['#B9E3A6',784,'verde'],['#FFE08A',988,'amarilla']];
 G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord.map(i=>K0[i]),young=K[0].age,old=K[1].age;let sc=0,busy=true;
   S().innerHTML=`<div class="cas"><div class="parts">${CAS_SC.map(x=>`<span>${x.ic}</span>`).join('')}</div><span class="turn"></span><div class="scene zz"></div><p class="msg"></p></div>`;
   const root=S().querySelector('.cas'),scn=root.querySelector('.scene'),tu=root.querySelector('.turn'),msg=root.querySelector('.msg'),parts=[...root.querySelectorAll('.parts span')];
   const who=(k,txt)=>{tu.innerHTML=`${k.e} ${esc(txt)}`;tu.style.background=k.c;fx(tu,'boing')};
   const both=txt=>{tu.innerHTML=`${K[0].e} ${K[1].e} ${esc(txt)}`;tu.style.background=`linear-gradient(90deg,${K[0].c},${K[1].c})`};
-  const wake=()=>{const S0=CAS_SC[sc];busy=true;scn.classList.remove('zz');parts[sc].classList.remove('now');parts[sc].classList.add('on');ids.forEach(dStar);confetti(110);win();both('¡Muy bien, equipo!');msg.textContent=S0.wake;say(S0.wake);
+  const wake=()=>{const S0=CAS_SC[sc];busy=true;scn.classList.remove('zz');const ry=scn.querySelector('.roy');if(ry){if(S0.royUp)ry.src=S0.royUp;fx(ry,'boing')}parts[sc].classList.remove('now');parts[sc].classList.add('on');ids.forEach(dStar);confetti(110);win();both('¡Muy bien, equipo!');msg.textContent=S0.wake;say(S0.wake);
     later(()=>{sc++;if(sc<CAS_SC.length)scene();else final()},4200)};
   const final=()=>{scn.className='scene pic';scn.innerHTML=`<div class="bgi" style="background-image:url(img/cas-fin.webp?v2)"></div>`;
     both('¡Castillo despierto!');msg.innerHTML='';const b=document.createElement('button');b.className='endb';b.textContent='Otra aventura';b.onclick=()=>{pop();G.castillo()};msg.appendChild(b);confetti(180);win();
     say('¡Lo habéis conseguido! El castillo entero se ha despertado. ¡Gracias, '+K[0].n+' y '+K[1].n+'! Sois un equipo mágico.')};
   const scene=()=>{const S0=CAS_SC[sc];parts.forEach((p,i)=>p.classList.toggle('now',i===sc));scn.className='scene zz'+(S0.img?' pic':'');scn.style.background=S0.bg;
-    scn.innerHTML=(S0.img?`<div class="bgi" style="background-image:url(${S0.img})"></div>`:`<div class="bigb">${S0.big}</div>`)+`<span class="zzz">💤</span>`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
+    scn.innerHTML=(S0.img?`<div class="bgi" style="background-image:url(${S0.img})"></div>`:`<div class="bigb">${S0.big}</div>`)+(S0.roy?`<img class="roy" alt="" src="${S0.roy}">`:'')+`<span class="zzz">💤</span>`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
     later(()=>S0.type==='simon'?simon(S0):findG(S0),sc===0?6200:5200)};
   /* gemas: Pipo canta, y el equipo repite tocando por turnos */
   const simon=S0=>{const len=(young<=3?3:old>=6?5:4)+(S0.plus||0),seq=Array.from({length:len},()=>R(4));let pos=0,fails=0;
