@@ -40,7 +40,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 @keyframes droop{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}65%{transform:rotate(9deg)}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,194,58,.9)}50%{box-shadow:0 0 0 16px rgba(255,194,58,0)}}
 .hint{animation:glow 1s ease-in-out infinite!important;outline:5px solid var(--gold)}
-.pipo{display:block;overflow:visible}.pipo.happy{animation:jump .7s}.pipo.sad{animation:droop .9s}
+.pipo{display:block;overflow:visible;object-fit:contain;-webkit-user-drag:none}.pipo.happy{animation:jump .7s}.pipo.sad{animation:droop .9s}
 .sky{background:radial-gradient(ellipse 90px 34px at 12% 14%,var(--cloud) 98%,transparent),radial-gradient(ellipse 70px 26px at 18% 10%,var(--cloud) 98%,transparent),radial-gradient(ellipse 110px 38px at 82% 22%,var(--cloud) 98%,transparent),radial-gradient(ellipse 70px 26px at 76% 18%,var(--cloud) 98%,transparent),var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -247,7 +247,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 </style>
 <section id="home" class="scr on sky">
   <button class="gear" id="gear" aria-label="Ajustes para mayores"><i data-ic="gear-six"></i></button>
-  <button class="hello" id="hello" aria-label="Pipo saluda"><svg class="pipo" id="pipoH" viewBox="0 0 100 100"><use href="#pipoS"/></svg><span class="say">¡Hola! Soy Pipo</span></button>
+  <button class="hello" id="hello" aria-label="Pipo saluda"><img class="pipo" id="pipoH" src="img/pipo-saludando.webp" alt="" draggable="false"><span class="say">¡Hola! Soy Pipo</span></button>
   <h1>¿Quién juega hoy?</h1>
   <p class="sub">Elige niño y actividad. Se abre a pantalla completa y queda bloqueada.</p>
   <div class="kids" id="kids">
@@ -386,7 +386,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
 </style>
 <section id="play" class="scr sky">
   <div class="bar">
-    <span class="mas"><svg class="pipo" id="pipo" viewBox="0 0 100 100"><use href="#pipoS"/></svg><span class="bubble" id="bub"></span></span>
+    <span class="mas"><img class="pipo" id="pipo" src="img/pipo-normal.webp" alt="" draggable="false"><span class="bubble" id="bub"></span></span>
     <span class="who" id="who"></span>
     <button class="lis" id="lis" aria-label="Escuchar otra vez"><i data-ic="speaker-high"></i></button>
     <span class="lvc" id="lvc" hidden></span><span class="stars"><i data-ic="star"></i> <span id="nst">0</span></span>
@@ -438,7 +438,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
   </div>
   <div class="tip voz"><b>Bloquear el móvil</b><button id="lhOpen" style="min-height:48px;border-radius:14px;background:var(--pipo);font-weight:900">Ver cómo bloquear el móvil</button></div>
   <div class="tip"><b>Para salir:</b> mantén pulsado el candado 2 segundos y resuelve la multiplicación.<br><b>Bloqueo total del móvil:</b> en iPhone activa <b>Acceso guiado</b> (Ajustes › Accesibilidad, luego triple clic en el botón lateral). En Android usa <b>Fijar aplicación</b> (Ajustes › Seguridad). Así ni el botón de inicio les saca.</div>
-  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.37 (castillo completo) (castillo en acuarela).</div>
+  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.38 (Pipo en acuarela) (castillo en acuarela).</div>
 </section>
 
 <style>
@@ -509,8 +509,8 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
   <div class="lhnote">Dentro de la app, para cambiar de juego o salir: mantén el <b>candado</b> 2 segundos y resuelve la multiplicación.</div>
   <div class="lhbtns"><button class="pri" id="lhOk">Entendido</button><button id="lhNo">No volver a mostrar</button></div>
 </div></div>
-<div class="ov on" id="splash"><button class="splash" id="splashB"><svg class="pipo" viewBox="0 0 100 100"><use href="#pipoS"/></svg><b>¡Toca para empezar!</b><small>Se abrirá a pantalla completa</small></button></div>
-<div class="ov" id="rest"><div class="box"><svg class="pipo" viewBox="0 0 100 100" style="width:120px;height:120px;margin:0 auto 8px"><use href="#pipoS"/></svg>
+<div class="ov on" id="splash"><button class="splash" id="splashB"><img class="pipo" src="img/pipo-saludando.webp" alt="" draggable="false"><b>¡Toca para empezar!</b><small>Se abrirá a pantalla completa</small></button></div>
+<div class="ov" id="rest"><div class="box"><img class="pipo" style="width:120px;height:120px;margin:0 auto 8px" src="img/pipo-normal.webp" alt="" draggable="false">
   <h3>¡Hora de descansar!</h3><p>Lo has hecho genial. Mañana jugamos más.</p>
   <div class="menu"><button id="restP">Soy mayor</button></div></div></div>
 <div class="ov" id="gate"><div class="box">
@@ -1442,10 +1442,11 @@ Object.keys(G).forEach(k=>{const f=G[k];G[k]=()=>{capture=true;miss=0;qOv=null;r
   if(roundLock||Date.now()<holdTill){e.stopImmediatePropagation();e.preventDefault();return}
   if(ev==='click')lockFor(300)},true));
 const MSG={happy:['¡Bien!','¡Genial!','¡Bravo!','¡Sí!','¡Qué listo!'],sad:['¡Casi!','¡Otra vez!','¡Tú puedes!']};
-function mood(m){const el=$('#pipo'),b=$('#bub');el.classList.remove('happy','sad');void el.getBoundingClientRect();el.classList.add(m);b.textContent=MSG[m][R(MSG[m].length)];b.classList.add('on');clearTimeout(mood.t);mood.t=setTimeout(()=>{b.classList.remove('on');el.classList.remove(m)},1500)}
+const PIPO=n=>'img/pipo-'+n+'.webp';['contento','triste','saludando'].forEach(n=>{(new Image).src=PIPO(n)});
+function mood(m){const el=$('#pipo'),b=$('#bub');el.classList.remove('happy','sad');void el.getBoundingClientRect();el.classList.add(m);el.src=PIPO(m==='happy'?'contento':'triste');b.textContent=MSG[m][R(MSG[m].length)];b.classList.add('on');clearTimeout(mood.t);mood.t=setTimeout(()=>{b.classList.remove('on');el.classList.remove(m);el.src=PIPO('normal')},1500)}
 function onFail(){mood('sad');if(++miss>=2){const o=document.querySelector('#stage [data-ok]');if(o)o.classList.add('hint')}}
 $('#lis').onclick=()=>{if(intro)sayQ(intro)};
-$('#hello').onclick=()=>{ctx();const p=$('#pipoH');p.classList.remove('happy');void p.getBoundingClientRect();p.classList.add('happy');say('¡Hola! Soy Pipo. ¿Jugamos?')};
+$('#hello').onclick=()=>{ctx();const p=$('#pipoH');p.classList.remove('happy');void p.getBoundingClientRect();p.classList.add('happy');p.src=PIPO('contento');clearTimeout(p.t);p.t=setTimeout(()=>p.src=PIPO('saludando'),1600);say('¡Hola! Soy Pipo. ¿Jugamos?')};
 
 /* ---------- navegación y bloqueo ---------- */
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
