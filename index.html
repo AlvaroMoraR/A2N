@@ -168,7 +168,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .cas .scene.zz .bgi{filter:grayscale(.45) brightness(.88)}.cas .scene:not(.zz) .bgi{transform:scale(1)}
 .cas .scene.pic::after{background:rgba(60,50,110,.16)}
 .cas .scene.pic .gems{width:min(250px,60%);bottom:4%;gap:12px}
-.cas .scene.pic .it{background:rgba(255,255,255,.72);box-shadow:0 3px 8px rgba(56,68,85,.18)}
+.cas .scene.pic .it{background:radial-gradient(circle,rgba(255,255,255,.6) 0 45%,rgba(255,255,255,0) 70%)}
 .cas .roy{position:absolute;left:0;right:0;margin:0 auto;top:13%;height:42%;max-width:86%;object-fit:contain;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(56,68,85,.25));transition:filter 1.4s}
 .cas .scene.zz .roy{filter:grayscale(.35) brightness(.92) drop-shadow(0 6px 6px rgba(56,68,85,.25))}
 .cas .roy.boing{animation:boing .6s}
@@ -438,7 +438,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
   </div>
   <div class="tip voz"><b>Bloquear el móvil</b><button id="lhOpen" style="min-height:48px;border-radius:14px;background:var(--pipo);font-weight:900">Ver cómo bloquear el móvil</button></div>
   <div class="tip"><b>Para salir:</b> mantén pulsado el candado 2 segundos y resuelve la multiplicación.<br><b>Bloqueo total del móvil:</b> en iPhone activa <b>Acceso guiado</b> (Ajustes › Accesibilidad, luego triple clic en el botón lateral). En Android usa <b>Fijar aplicación</b> (Ajustes › Seguridad). Así ni el botón de inicio les saca.</div>
-  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.35 (castillo en acuarela).</div>
+  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.36 (castillo en acuarela).</div>
 </section>
 
 <style>
@@ -586,7 +586,7 @@ icFill();new MutationObserver(icFill).observe(document.body,{childList:true,subt
 /* ---------- dibujos OpenMoji (CC BY-SA 4.0, openmoji.org) en lugar de emojis ---------- */
 const OMF=new Set(["1F0CF", "1F1EC-1F1E7", "1F300", "1F308", "1F30A", "1F315", "1F316", "1F319", "1F332", "1F333", "1F335", "1F337", "1F338", "1F339", "1F33B", "1F33C", "1F33E", "1F344", "1F345", "1F347", "1F349", "1F34C", "1F34D", "1F34E", "1F34F", "1F350", "1F352", "1F353", "1F355", "1F35E", "1F366", "1F36B", "1F370", "1F372", "1F37D", "1F382", "1F383", "1F388", "1F389", "1F392", "1F3A8", "1F3AA", "1F3B2", "1F3B8", "1F3B9", "1F3BA", "1F3C0", "1F3C1", "1F3CD", "1F3E0", "1F3E1", "1F3F0", "1F3F4-200D-2620-FE0F", "1F402", "1F404", "1F407", "1F409", "1F40A", "1F40C", "1F40D", "1F411", "1F412", "1F413", "1F414", "1F415", "1F416", "1F418", "1F419", "1F41B", "1F41C", "1F41D", "1F41E", "1F41F", "1F420", "1F422", "1F423", "1F425", "1F426", "1F42D", "1F42E", "1F42F", "1F430", "1F431", "1F433", "1F434", "1F436", "1F437", "1F438", "1F439", "1F43A", "1F43B", "1F43C", "1F43E", "1F43F", "1F442", "1F443", "1F444", "1F44F", "1F451", "1F455", "1F45E", "1F45F", "1F462", "1F467", "1F46B", "1F475", "1F476", "1F478", "1F47B", "1F48E", "1F4A1", "1F4A4", "1F4A7", "1F4A8", "1F4DA", "1F4DD", "1F501", "1F50D", "1F511", "1F514", "1F522", "1F524", "1F525", "1F52E", "1F534", "1F53A", "1F54A", "1F550", "1F551", "1F56F", "1F577", "1F58D", "1F5DD", "1F5E1", "1F5FA", "1F600", "1F603", "1F604", "1F60A", "1F620", "1F622", "1F628", "1F62E", "1F634", "1F642", "1F643", "1F648", "1F682", "1F68C", "1F697", "1F6A2", "1F6AA", "1F6B2", "1F6CF", "1F6D6", "1F6E1", "1F7E0", "1F91D", "1F944", "1F952", "1F954", "1F955", "1F95A", "1F95B", "1F965", "1F970", "1F980", "1F981", "1F984", "1F986", "1F989", "1F98A", "1F98B", "1F98D", "1F992", "1F994", "1F995", "1F996", "1F998", "1F999", "1F9AD", "1F9B7", "1F9C0", "1F9CA", "1F9D1-200D-1F680", "1F9D8", "1F9D9", "1F9DA", "1F9DC", "1F9E3", "1F9EA", "1F9F1", "1F9F3", "1F9F8", "1F9FA", "1FA81", "1FA84", "1FA90", "1FA91", "1FA99", "1FA9E", "1FAB5", "1FAD6", "1FAE7", "2600", "2601", "261D", "26BD", "26F5", "2709", "270B", "270F", "2728", "2764", "2795", "27A1", "27BF", "2B05", "2B06", "2B07", "2B50"]);
 /* dibujos en acuarela propios (sustituyen a OpenMoji donde existen) */
-const OMW=new Set(["1F308", "1F319", "1F339", "1F344", "1F370", "1F409", "1F42D", "1F438", "1F451", "1F48E", "1F514", "1F52E", "1F56F", "1F5DD", "1F6E1", "1F984", "1F989", "1F98B", "1F9D9", "1F9DA", "1F9F8", "1FA84", "1FA9E", "2B50"]);
+const OMW=new Set(["1F308", "1F319", "1F339", "1F344", "1F370", "1F3BA", "1F409", "1F42D", "1F438", "1F451", "1F48E", "1F514", "1F52E", "1F56F", "1F5DD", "1F6E1", "1F984", "1F989", "1F98B", "1F9D9", "1F9DA", "1F9F8", "1FA84", "1FA9E", "1FAD6", "2B50"]);
 const OMRE=/(?:[\u{1F1E6}-\u{1F1FF}]{2}|[←-⯿☀-➿\u{1F000}-\u{1FAFF}]️?(?:‍[☀-➿\u{1F000}-\u{1FAFF}]️?)*)/gu;
 const omName=e=>{const a=[...e].map(c=>c.codePointAt(0).toString(16).toUpperCase()),b=a.filter(x=>x!=='FE0F').join('-');return OMF.has(a.join('-'))?a.join('-'):OMF.has(b)?b:null};
 const OMSKIP=new Set(['SCRIPT','STYLE','OPTION','SELECT','TEXTAREA','INPUT','TITLE','svg','text']);
@@ -1301,9 +1301,18 @@ G.ocacaperu=()=>ocaGame('ocacaperu');G.ocacerdos=()=>ocaGame('ocacerdos');
 const CAS_IT={'🦄':'el unicornio','🐉':'el dragón','🧚':'el hada','🦉':'el búho','🍄':'la seta','🔮':'la bola mágica','🗝️':'la llave','🪄':'la varita','⭐':'la estrella','🌙':'la luna','🐸':'la rana','🌈':'el arcoíris','🧙':'el mago','💎':'el diamante','🛡️':'el escudo','🌹':'la rosa','🧸':'el osito','🔔':'la campana','🍰':'la tarta','🪞':'el espejo','🐭':'el ratón','🦋':'la mariposa','🕯️':'la vela','👑':'la corona','🫖':'la tetera','🎺':'la trompeta'};
 const CAS_SC=[
   {ic:'🚪',n:'la puerta',img:'img/cas-puerta.webp',bg:'linear-gradient(#DCCEF4,#F4CBDC)',big:'🏰',type:'simon',intro:'¡Oh, no! Un hechizo ha dormido el castillo. Para abrir la puerta, repetid juntos la canción de las gemas mágicas.',wake:'¡La puerta se ha despertado! ¡Ya podemos entrar!'},
-  {ic:'🌹',n:'el jardín',img:'img/cas-jardin.webp?v2',y0:44,bg:'linear-gradient(#BFDFF5 0 35%,#B9E3A6 35%)',big:'🌳',type:'find',pool:['🦄','🧚','🦉','🍄','🐸','🌈','🦋','🌹','⭐','🔮','🪄','🗝️','🐭','🌙'],intro:'El jardín encantado está dormido. Buscad las cosas mágicas para despertarlo.',wake:'¡Las flores se han despertado!'},
+  {ic:'🌹',n:'el jardín',img:'img/cas-jardin.webp?v2',bp:[.7,.3],sp:'jardin',bg:'linear-gradient(#BFDFF5 0 35%,#B9E3A6 35%)',big:'🌳',type:'find',pool:['🦄','🧚','🦉','🍄','🐸','🌈','🦋','🌹','⭐','🔮','🪄','🗝️','🐭','🌙'],intro:'El jardín encantado está dormido. Buscad las cosas mágicas para despertarlo.',wake:'¡Las flores se han despertado!'},
   {ic:'🔔',n:'la torre',img:'img/cas-torre.webp',bg:'linear-gradient(#E3F1FC,#C9B5EE)',big:'🔔',type:'simon',plus:1,intro:'Subimos a la torre. La campana necesita una canción más larga. ¡Escuchad bien!',wake:'¡Ding, dong! ¡La torre se ha despertado!'},
-  {ic:'👑',n:'el salón del trono',img:'img/cas-trono.webp',roy:'img/cas-reyes-dormidos.webp?v2',royUp:'img/cas-reyes-despiertos.webp',y0:54,bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🔔','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
+  {ic:'👑',n:'el salón del trono',img:'img/cas-trono.webp',roy:'img/cas-reyes-dormidos.webp?v2',royUp:'img/cas-reyes-despiertos.webp',bp:[.5,.3],sp:'trono',bg:'linear-gradient(#FFE5A3,#FAD8C4)',big:'👑',type:'find',pool:['👑','🛡️','🕯️','🧸','🍰','🪞','🫖','🎺','💎','🐉','🧙','🐭','🗝️'],intro:'Último reto: el salón del trono. Buscad lo que necesitan el rey y la reina.',wake:'¡El rey y la reina se han despertado!'}];
+
+/* sitios con sentido en cada ilustración (coordenadas de la imagen 4:3): la luna en el cielo, la rana en el agua... */
+const CAS_SP=(()=>{const g=(xs,ys,t)=>{const o=[];ys.forEach((y,j)=>xs.forEach((x,i)=>o.push([x+((i*7+j*3)%5-2)*.008,y+((i*3+j*5)%5-2)*.008,t])));return o};
+  return{jardin:[[.47,.06,'cielo'],[.6,.11,'cielo'],[.72,.05,'cielo'],[.83,.13,'cielo'],[.53,.03,'cielo'],
+      [.45,.17,'arbol'],[.38,.24,'arbol'],[.54,.21,'arbol'],[.62,.29,'aire'],[.5,.35,'aire'],[.42,.4,'aire'],
+      [.8,.5,'agua'],[.73,.49,'agua'],[.72,.36,'flores'],[.67,.39,'flores'],
+      ...g([.36,.43,.5,.57,.64,.71,.78,.85],[.6,.69,.78,.87],'hierba')],
+    trono:g([.2,.28,.36,.44,.52,.6,.68,.76,.84],[.64,.72,.8,.88],'suelo')}})();
+const CAS_TAG={'🌙':['cielo'],'⭐':['cielo'],'🌈':['cielo'],'🧚':['aire','cielo'],'🦋':['flores','aire'],'🦉':['arbol'],'🐸':['agua'],'🌹':['flores','hierba']};
 const GEMS=[['#F7A8A8',523,'roja'],['#A9CDF0',659,'azul'],['#B9E3A6',784,'verde'],['#FFE08A',988,'amarilla']];
 G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord.map(i=>K0[i]),young=K[0].age,old=K[1].age;let sc=0,busy=true;
   S().innerHTML=`<div class="cas"><div class="parts">${CAS_SC.map(x=>`<span>${x.ic}</span>`).join('')}</div><span class="turn"></span><div class="scene zz"></div><p class="msg"></p></div>`;
@@ -1316,7 +1325,7 @@ G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord
     both('¡Castillo despierto!');msg.innerHTML='';const b=document.createElement('button');b.className='endb';b.textContent='Otra aventura';b.onclick=()=>{pop();G.castillo()};msg.appendChild(b);confetti(180);win();
     say('¡Lo habéis conseguido! El castillo entero se ha despertado. ¡Gracias, '+K[0].n+' y '+K[1].n+'! Sois un equipo mágico.')};
   const scene=()=>{const S0=CAS_SC[sc];parts.forEach((p,i)=>p.classList.toggle('now',i===sc));if(S0.royUp)(new Image).src=S0.royUp;scn.className='scene zz'+(S0.img?' pic':'');scn.style.background=S0.bg;
-    scn.innerHTML=(S0.img?`<div class="bgi" style="background-image:url(${S0.img})"></div>`:`<div class="bigb">${S0.big}</div>`)+(S0.roy?`<img class="roy" alt="" src="${S0.roy}">`:'')+`<span class="zzz">💤</span><img class="hada" alt="" src="img/cas-hada.webp">`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
+    scn.innerHTML=(S0.img?`<div class="bgi" style="background-image:url(${S0.img})${S0.bp?`;background-position:${S0.bp[0]*100}% ${S0.bp[1]*100}%`:''}"></div>`:`<div class="bigb">${S0.big}</div>`)+(S0.roy?`<img class="roy" alt="" src="${S0.roy}">`:'')+`<span class="zzz">💤</span><img class="hada" alt="" src="img/cas-hada.webp">`;msg.textContent='';both(S0.n[0].toUpperCase()+S0.n.slice(1));say(S0.intro);
     later(()=>S0.type==='simon'?simon(S0):findG(S0),sc===0?6200:5200)};
   /* gemas: Pipo canta, y el equipo repite tocando por turnos */
   const simon=S0=>{const len=(young<=3?3:old>=6?5:4)+(S0.plus||0),seq=Array.from({length:len},()=>R(4));let pos=0,fails=0;
@@ -1334,11 +1343,14 @@ G.castillo=()=>{const ids=DUO,K0=KD(),ord=K0[0].age<=K0[1].age?[0,1]:[1,0],K=ord
       else{busy=true;fails++;fx(b,'wig');tone(220,.2,'sine',.15);const tx=fails>=2&&seq.length>3?'¡Casi! Vamos a escucharla más despacio.':'¡Uy, casi! Escuchad otra vez la canción.';msg.textContent=tx;say(tx);later(play,2600)}});
     play()};
   /* buscar y encontrar: por turnos, el pequeño busca cosas grandes y la mayor cosas pequeñas entre más objetos */
-  const findG=S0=>{const n=Math.min(S0.pool.length,young<=3?9:12)+(old>=6?2:0),items=pickN(S0.pool,Math.min(S0.pool.length,n));
-    const cols=S0.y0?5:4,rows=Math.ceil(items.length/cols),cells=shuf(Array.from({length:cols*rows},(_,i)=>i)).slice(0,items.length);
-    const tg=pickN(items,4),bigT=new Set([tg[0],tg[2]]);if(old<=3)tg.forEach(e=>bigT.add(e));
-    scn.insertAdjacentHTML('beforeend',items.map((e,i)=>{const c=cells[i],x=(c%cols+.5)/cols*100+(R(9)-4),y=(S0.y0||12)+(Math.floor(c/cols)+.5)/rows*(S0.y0?(88-S0.y0):70)+(R(7)-3),fs=bigT.has(e)?'clamp(54px,14vw,80px)':tg.includes(e)?'clamp(28px,7vw,38px)':`clamp(${36+R(12)}px,${10+R(3)}vw,${50+R(14)}px)`;
-      return `<button class="it" data-e="${e}" style="left:${x}%;top:${y}%;font-size:${fs}" aria-label="${CAS_IT[e]||''}">${e}</button>`}).join('')+'<div class="find"></div>');
+  const findG=S0=>{const n=Math.min(S0.pool.length,young<=3?9:12)+(old>=6?2:0);
+    const W=scn.clientWidth||360,H=scn.clientHeight||500,sc=Math.max(W/4,H/3),dw=4*sc,dh=3*sc,bp=S0.bp||[.5,.3],ox=(W-dw)*bp[0],oy=(H-dh)*bp[1];
+    const spots=(CAS_SP[S0.sp]||[]).map(([x,y,t])=>({x:(ox+x*dw)/W*100,y:(oy+y*dh)/H*100,t})).filter(p=>p.x>8&&p.x<92&&p.y>5&&p.y<84&&!(p.x<44&&p.y<27)&&!(p.x>74&&p.y<15));
+    const placed=[];for(const e of shuf(S0.pool)){if(placed.length>=n)break;const tags=CAS_TAG[e]||['hierba','suelo'];
+      const c=shuf(spots.filter(p=>tags.includes(p.t)&&placed.every(o=>Math.hypot(o.x-p.x,(o.y-p.y)*H/W)>17)));if(c.length)placed.push({e,x:c[0].x,y:c[0].y})}
+    const items=placed.map(p=>p.e),tg=pickN(items,4),bigT=new Set([tg[0],tg[2]]);if(old<=3)tg.forEach(e=>bigT.add(e));
+    scn.insertAdjacentHTML('beforeend',placed.map(({e,x,y})=>{const fs=bigT.has(e)?'clamp(54px,14vw,78px)':tg.includes(e)?'clamp(34px,8.5vw,44px)':`clamp(${38+R(10)}px,${10+R(3)}vw,${50+R(12)}px)`;
+      return `<button class="it" data-e="${e}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:min(${fs},${bigT.has(e)?11:8}vh)" aria-label="${CAS_IT[e]||''}">${e}</button>`}).join('')+'<div class="find"></div>');
     const fb=scn.querySelector('.find');let k=0,hintT=0;
     const ask=()=>{const kk=K[k%2],e=tg[k],tx=kk.n+', busca '+(CAS_IT[e]||'esto')+'.';who(kk,'Busca '+kk.n);fb.innerHTML=`<b>${e}</b> ${esc(CAS_IT[e]||'')}`;say(tx);busy=false;
       clearTimeout(hintT);if(kk.age<=3)hintT=setTimeout(()=>{const el=scn.querySelector(`.it[data-e="${e}"]`);if(el&&el.isConnected&&!busy)el.classList.add('hint')},6000)};
