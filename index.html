@@ -106,6 +106,44 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .oca .nops{display:flex;gap:8px}.oca .nops button{width:64px;height:64px;border-radius:18px;background:#fff;font-size:32px;font-weight:900;box-shadow:0 5px 0 rgba(56,68,85,.12);color:var(--ink)}
 .oca .msg{font-weight:900;font-size:clamp(17px,4.4vw,22px);text-align:center;min-height:1.3em;margin:0}
 
+/* oca ilustrada: camino que serpentea, casillas-piedra, decorado y escenas de cuento */
+.oca .bd{row-gap:clamp(12px,4.2vw,28px);column-gap:4px;padding:12px 8px;background:var(--scene);box-shadow:0 8px 0 rgba(56,68,85,.10),inset 0 0 0 4px rgba(255,255,255,.35);overflow:hidden}
+.oca .road{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.oca .dc{position:absolute;z-index:0;font-size:clamp(14px,4vw,24px);line-height:1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 0 rgba(56,68,85,.12))}
+.oca .cl,.oca .cl:nth-child(even),.oca .cl.sp,.oca .cl.bad,.oca .cl.end,.oca .cl.st{background:transparent;box-shadow:none;z-index:1;font-size:clamp(18px,5.4vw,30px)}
+.oca .cl::before{content:'';position:absolute;inset:13%;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(56,68,85,.16);z-index:-1}
+.oca .cl.sp::before{background:#FFE5A3}.oca .cl.bad::before{background:#F7C3CF;box-shadow:0 4px 0 #E0607E55}
+.oca .cl.st::before,.oca .cl.end::before{inset:2%;background:#fff;box-shadow:0 5px 0 rgba(56,68,85,.18),0 0 0 4px var(--acc)}
+.oca .cl.end{font-size:clamp(30px,9vw,50px)}.oca .cl.st{font-size:clamp(22px,6.4vw,36px)}
+.oca .cl small{left:50%;top:auto;bottom:16%;transform:translateX(-50%);font-size:10px;opacity:.5}
+.oca .cl.sp small,.oca .cl.bad small,.oca .cl.st small,.oca .cl.end small{display:none}
+.oca .tk{transition:left .3s ease,top .3s ease}.oca .tk.hop{animation:hop .42s ease-out}
+@keyframes hop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-55%) scale(1.12)}75%{transform:translateY(0) scale(.92,1.08)}100%{transform:none}}
+.oca .ev{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;padding:12px}
+.oca .ev[hidden]{display:none}
+.oca .evc{background:#fff;border-radius:32px;padding:18px 24px 20px;text-align:center;max-width:min(94%,480px);box-shadow:0 10px 0 rgba(56,68,85,.16),0 20px 40px rgba(56,68,85,.18);animation:evin .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes evin{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.oca .eve{font-size:clamp(54px,15vw,92px);line-height:1.1;display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap}
+.oca .eve span{display:inline-block}
+.oca .evt{font-weight:900;font-size:clamp(18px,4.8vw,25px);line-height:1.2;margin:8px 0 0;text-wrap:balance}
+.oca .ev.wolf .evc{background:#FDE3E8}.oca .ev.wolf .eve{font-size:clamp(80px,24vw,130px)}.oca .ev.wolf .eve{animation:wolf .5s ease-in-out 4}
+@keyframes wolf{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
+.oca .ev.gift .evc{background:#FFF3CF}.oca .ev.gift .eve{animation:gift .7s ease-out}
+@keyframes gift{0%{transform:scale(.3) rotate(-180deg)}70%{transform:scale(1.2) rotate(10deg)}100%{transform:none}}
+.oca .ev.magic .evc{background:#EDE4FB}.oca .ev.magic .eve{animation:magic .8s ease-in-out 3}
+@keyframes magic{0%,100%{filter:drop-shadow(0 0 0 #fff0);transform:scale(1)}50%{filter:drop-shadow(0 0 18px #B79BEA);transform:scale(1.12)}}
+.oca .ev.fly .evc{background:#E3F1FC}.oca .ev.fly .eve{animation:fly 1.2s ease-in-out 2}
+@keyframes fly{0%{transform:translate(-30%,10%) rotate(-12deg)}50%{transform:translate(30%,-20%) rotate(12deg)}100%{transform:translate(-30%,10%) rotate(-12deg)}}
+.oca .ev .blow{animation:blow .6s ease-in-out infinite}
+@keyframes blow{0%,100%{transform:translateX(0) scale(.9);opacity:.6}50%{transform:translateX(30%) scale(1.15);opacity:1}}
+.oca .ev .gone{animation:gone 1.6s ease-in .5s forwards}
+@keyframes gone{to{transform:translate(160%,-90%) rotate(240deg) scale(.4);opacity:0}}
+.oca .ev.intro .evc,.oca .ev.home .evc{background:var(--scene)}
+.oca .ev.intro .mid{animation:peek 1.1s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:translateY(8%)}50%{transform:translateY(-12%)}}
+.oca .ev.home .kd{animation:hop .6s ease-out infinite}
+.oca .ev.intro .eve{font-size:clamp(40px,11vw,70px);gap:10px}
+
 /* trazar: vertical y apaisado */
 .trz{flex:1;align-self:stretch;min-height:0;display:grid;grid-template-areas:"hd" "cv" "ft";grid-template-rows:auto minmax(0,1fr) auto;gap:6px;width:100%}
 .trz .hd{grid-area:hd;display:flex;flex-direction:column;align-items:center}.trz .hd .q{margin:0}
@@ -1110,31 +1148,50 @@ G.duoglobos=()=>{const ids=DUO,K=KD(),young=Math.min(K[0].age,K[1].age),need=you
 
 /* ---------- la oca: dados y casillas, de 2 jugadores ---------- */
 const OCA={
-  ocacaperu:{th:'#D1EBD8',st:'🧺',end:'🏡',endN:'casa de la abuelita',deco:'🌲',
+  ocacaperu:{th:'#D1EBD8',scene:'radial-gradient(circle at 12% 18%,#ffffff55 0 7%,#fff0 8%),radial-gradient(circle at 88% 62%,#ffffff40 0 9%,#fff0 10%),linear-gradient(180deg,#CFEFD8,#A6D9B4)',road:['#D6B98C','#F0DDB8'],acc:'#E57373',
+    deco:['🌲','🌳','🌷','🌲','🍄','🌼','🌲','🐿️','🌳','🌸','🐇','🌲'],
+    introE:'<span>👧🧺</span><span class="mid">🌲🐺🌲</span><span>🏡👵</span>',
+    home:e=>`🏡<span class="kd">${e}</span>👵❤️`,fin:'<span class="blow">🐺💨</span><span>🏡👵🎉</span>',finT:'¡El lobo se va corriendo y todos meriendan con la abuelita!',st:'🧺',end:'🏡',endN:'casa de la abuelita',
     sp:{3:['🌸','plus',2,'¡Flores para la abuelita! Avanza dos.'],5:['🦋','jump',0,'De mariposa a mariposa, y tiro porque me toca.'],7:['🍄','again',0,'¡Seta mágica! Tira otra vez.'],10:['🐺','back',3,'¡Uy, el lobo! Vuelve tres casillas.'],11:['🦋','jump',0,'De mariposa a mariposa, y tiro porque me toca.'],14:['🌸','plus',2,'¡Flores para la abuelita! Avanza dos.'],16:['🍄','again',0,'¡Seta mágica! Tira otra vez.'],17:['🦋','jump',0,'De mariposa a mariposa, y tiro porque me toca.'],19:['🐺','back',3,'¡Uy, el lobo! Vuelve tres casillas.'],22:['🌸','plus',2,'¡Flores para la abuelita! Avanza dos.'],23:['🦋','jump',0,'¡Mariposa! Tira otra vez.'],25:['🐺','back',3,'¡Uy, el lobo! Vuelve tres casillas.'],27:['🍄','again',0,'¡Seta mágica! Tira otra vez.']},
-    hi:'¡Vamos a casa de la abuelita! Cuidado con el lobo.',win:n=>n+' ha llegado a casa de la abuelita.'},
-  ocacerdos:{th:'#FAD8C4',st:'🐷',end:'🏠',endN:'casa de ladrillo',deco:'🌳',
+    hi:'Caperucita lleva una cesta a casa de la abuelita. ¡Pero cuidado, que en el bosque está el lobo!',win:n=>n+' ha llegado a casa de la abuelita.'},
+  ocacerdos:{th:'#FAD8C4',scene:'radial-gradient(circle at 15% 25%,#ffffff55 0 7%,#fff0 8%),radial-gradient(circle at 85% 70%,#ffffff40 0 9%,#fff0 10%),linear-gradient(180deg,#FFE9CC,#F7C9A2)',road:['#C98A62','#EDB48E'],acc:'#E0607E',
+    deco:['🌾','🌻','🐓','🌳','🌾','🐄','🌻','🌾','🌳','🐑','🌾','🌼'],
+    introE:'<span>🐷🐷🐷</span><span class="mid">🐺</span><span>🏠</span>',
+    home:e=>`🏠<span class="kd">${e}</span>🐷🐷🐷`,fin:'<span class="blow">🐺💨</span><span>🏠🐷🐷🐷🎉</span>',finT:'¡El lobo sopla y sopla, pero la casa de ladrillo no se cae!',st:'🐷',end:'🏠',endN:'casa de ladrillo',
     sp:{3:['🍎','plus',2,'¡Manzanas! Avanza dos.'],5:['🐷','jump',0,'De cerdito a cerdito, y tiro porque me toca.'],7:['🧱','again',0,'¡Ladrillos! Tira otra vez.'],10:['🌾','back',2,'¡El lobo sopla la casa de paja! Vuelve dos.'],11:['🐷','jump',0,'De cerdito a cerdito, y tiro porque me toca.'],14:['🍎','plus',2,'¡Manzanas! Avanza dos.'],16:['🧱','again',0,'¡Ladrillos! Tira otra vez.'],17:['🐷','jump',0,'De cerdito a cerdito, y tiro porque me toca.'],19:['🐺','back',3,'¡Soplaré y soplaré! Vuelve tres.'],22:['🍎','plus',2,'¡Manzanas! Avanza dos.'],23:['🐷','jump',0,'¡Cerdito! Tira otra vez.'],25:['🪵','back',2,'¡El lobo sopla la casa de madera! Vuelve dos.'],27:['🧱','again',0,'¡Ladrillos! Tira otra vez.']},
-    hi:'¡Corre a la casa de ladrillo! Cuidado con el lobo.',win:n=>n+' está a salvo en la casa de ladrillo.'}};
+    hi:'Los tres cerditos huyen del lobo feroz. ¡Corred hasta la casa de ladrillo, que esa no la puede soplar!',win:n=>n+' está a salvo en la casa de ladrillo.'}};
 const pipSvg=n=>{const P={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[n];
   return `<svg viewBox="0 0 100 100">${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9.5" fill="#384455"/>`).join('')}</svg>`};
 function ocaGame(key){const T=OCA[key],ids=DUO,K=KD(),END=29,pos=[0,0],done=[false,false];let t=0,busy=true;
   /* camino en zigzag: 6 columnas x 5 filas, la salida abajo a la izquierda */
   const cellAt=i=>{const r=Math.floor(i/6),c=r%2?5-i%6:i%6;return{r:4-r,c}};
   const cells=Array.from({length:30},(_,i)=>{const sp=T.sp[i];return{i,...cellAt(i),h:i===0?T.st:i===END?T.end:sp?sp[0]:'',cls:i===0?'st':i===END?'end':sp?(sp[1]==='back'?'bad':'sp'):''}});
-  S().innerHTML=`<div class="oca"><span class="turn"></span><div class="bd" style="--th:${T.th}">${cells.slice().sort((a,b)=>a.r-b.r||a.c-b.c).map(x=>`<div class="cl ${x.cls}" data-i="${x.i}">${x.i&&x.i<END?`<small>${x.i}</small>`:''}${x.h}</div>`).join('')}${K.map((k,i)=>`<span class="tk" id="tk${i}" style="background:${k.c}">${k.e}</span>`).join('')}</div><p class="msg"></p><div class="ctl"><button class="die" aria-label="Tirar el dado">${pipSvg(R(6)+1)}</button><div class="nops"></div></div></div>`;
+  S().innerHTML=`<div class="oca ${key}" style="--scene:${T.scene};--acc:${T.acc}"><span class="turn"></span><div class="bd" style="--th:${T.th}"><svg class="road" aria-hidden="true"></svg>${cells.slice().sort((a,b)=>a.r-b.r||a.c-b.c).map(x=>`<div class="cl ${x.cls}" data-i="${x.i}">${x.i&&x.i<END?`<small>${x.i}</small>`:''}${x.h}</div>`).join('')}${K.map((k,i)=>`<span class="tk" id="tk${i}" style="background:${k.c}">${k.e}</span>`).join('')}</div><p class="msg"></p><div class="ctl"><button class="die" aria-label="Tirar el dado">${pipSvg(R(6)+1)}</button><div class="nops"></div></div><div class="ev" hidden><div class="evc"><div class="eve"></div><p class="evt"></p></div></div></div>`;
   const bd=S().querySelector('.bd'),die=S().querySelector('.die'),msg=S().querySelector('.msg'),nops=S().querySelector('.nops'),tu=S().querySelector('.turn');
   const place=pl=>{if(!bd.isConnected)return;const c=bd.querySelector(`.cl[data-i="${pos[pl]}"]`),tk=$('#tk'+pl),same=pos[0]===pos[1];const w=c.offsetWidth;
     tk.style.left=(c.offsetLeft+(same?(pl?w*.42:w*-.04):w*.19))+'px';tk.style.top=(c.offsetTop+(same?(pl?w*.36:w*.0):w*.19))+'px'};
-  const placeAll=()=>{place(0);place(1)};
+  const ev=S().querySelector('.ev');let evT=0;
+  const showEv=(html,txt,kind,ms)=>{ev.className='ev '+kind;ev.querySelector('.eve').innerHTML=html;ev.querySelector('.evt').textContent=txt;ev.hidden=false;const me=++evT;later(()=>{if(me===evT)ev.hidden=true},ms)};
+  /* camino y decorado, medidos sobre las casillas reales */
+  const scene=()=>{if(!bd.isConnected)return;const W=bd.clientWidth,H=bd.clientHeight,ctr=i=>{const c=bd.querySelector(`.cl[data-i="${i}"]`);return[c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight/2]};
+    const pts=cells.map(x=>ctr(x.i)),w=bd.querySelector('.cl').offsetWidth,d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+    bd.querySelector('.road').setAttribute('viewBox',`0 0 ${W} ${H}`);
+    bd.querySelector('.road').innerHTML=`<path d="${d}" fill="none" stroke="${T.road[0]}" stroke-width="${w*.56}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${T.road[1]}" stroke-width="${w*.44}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="${Math.max(2,w*.04)}" stroke-dasharray="${w*.12} ${w*.16}" stroke-linecap="round"/>`;
+    bd.querySelectorAll('.dc').forEach(x=>x.remove());let n=0;
+    for(let k=0;k<4;k++){const a=pts[k*6],b=pts[k*6+6],y=(a[1]+b[1])/2,joinRight=k%2===0;
+      [0,1,2,3].map(c=>joinRight?c:c+2).forEach((c,j)=>{if(j%2&&w<70)return;const x=pts[k*6+(k%2?5-c:c)][0]+(j%2?w*.18:-w*.12);const e=document.createElement('span');e.className='dc';e.textContent=T.deco[n++%T.deco.length];e.style.left=x+'px';e.style.top=y+'px';bd.appendChild(e)})}};
+  const placeAll=()=>{scene();place(0);place(1)};
   const setTurn=()=>{tu.innerHTML=`${K[t].e} Le toca a ${esc(K[t].n)}`;tu.style.background=K[t].c;fx(tu,'boing');msg.textContent='Toca el dado';die.classList.add('go');busy=false;say('Le toca a '+K[t].n+'. Tira el dado.')};
-  const next=again=>{if(done[0]&&done[1]){ids.forEach(dStar);confetti(160);win();say('¡Habéis llegado los dos! ¡Bravo, '+K[0].n+' y '+K[1].n+'!');msg.textContent='¡Habéis llegado los dos!';tu.textContent='🏁 ¡Fin del camino!';tu.style.background='var(--pipo)';die.classList.remove('go');later(()=>ocaGame(key),6500);return}
+  const next=again=>{if(done[0]&&done[1]){ids.forEach(dStar);confetti(160);win();say('¡Habéis llegado los dos! '+T.finT+' ¡Bravo, '+K[0].n+' y '+K[1].n+'!');showEv(T.fin,T.finT,'home',6000);msg.textContent='¡Habéis llegado los dos!';tu.textContent='🏁 ¡Fin del camino!';tu.style.background='var(--pipo)';die.classList.remove('go');later(()=>ocaGame(key),6500);return}
     if(!again||done[t])t=done[1-t]?t:1-t;if(done[t])t=1-t;setTurn()};
-  const stepTo=(pl,to,cb)=>{const dir=to>pos[pl]?1:-1;let k=0;const go=()=>{if(dir>0?pos[pl]>=to:pos[pl]<=to){pos[pl]=to;placeAll();cb();return}pos[pl]+=dir;k++;placeAll();tone(dir>0?520+k*60:400-k*40,.08,'triangle',.14);if(dir>0)say(NUM[k]);later(go,520)};go()};
+  const stepTo=(pl,to,cb)=>{const dir=to>pos[pl]?1:-1;let k=0;const go=()=>{if(dir>0?pos[pl]>=to:pos[pl]<=to){pos[pl]=to;placeAll();cb();return}pos[pl]+=dir;k++;placeAll();const tk=$('#tk'+pl);tk.classList.remove('hop');void tk.offsetWidth;tk.classList.add('hop');tone(dir>0?520+k*60:400-k*40,.08,'triangle',.14);if(dir>0)say(NUM[k]);later(go,520)};go()};
   const land=pl=>{const sp=T.sp[pos[pl]];
-    if(pos[pl]>=END){done[pl]=true;confetti(80);win();msg.textContent='¡'+K[pl].n+' ha llegado!';say(T.win(K[pl].n));later(()=>next(false),3200);return}
+    if(pos[pl]>=END){done[pl]=true;confetti(80);win();msg.textContent='¡'+K[pl].n+' ha llegado!';say(T.win(K[pl].n));showEv(T.home(esc(K[pl].e)),'¡'+K[pl].n+' ha llegado!','home',3000);later(()=>next(false),3200);return}
     if(!sp){later(()=>next(false),500);return}
     msg.textContent=sp[3];say(sp[3]);fx(bd.querySelector(`.cl[data-i="${pos[pl]}"]`),'boing');
+    const kind={back:'wolf',plus:'gift',again:'magic',jump:'fly'}[sp[1]];
+    const art=kind==='wolf'?(key==='ocacerdos'?`<span>🐺</span><span class="blow">💨</span><span class="gone">${sp[0]==='🐺'?'🛖':sp[0]}</span>`:'<span>🐺</span>'):kind==='gift'?`<span>${sp[0]}${sp[0]}${sp[0]}</span>`:kind==='magic'?`<span>✨${sp[0]}✨</span>`:`<span>${sp[0]}</span>`;
+    showEv(art,sp[3],kind,2500);if(kind==='wolf')howl();else if(kind==='fly')[880,1175,1568].forEach((f,i)=>tone(f,.12,'sine',.14,i*.08));else[660,880,990].forEach((f,i)=>tone(f,.16,'triangle',.15,i*.1));
     later(()=>{if(sp[1]==='plus')stepTo(pl,Math.min(END,pos[pl]+sp[2]),()=>land(pl));
       else if(sp[1]==='back'){tone(200,.25,'sawtooth',.08);stepTo(pl,Math.max(0,pos[pl]-sp[2]),()=>later(()=>next(false),400))}
       else if(sp[1]==='jump'){const nx=Object.keys(T.sp).map(Number).find(i=>i>pos[pl]&&T.sp[i][0]===sp[0]);if(nx){pos[pl]=nx;placeAll();tone(880,.15,'triangle',.18)}later(()=>next(true),1200)}
@@ -1146,8 +1203,14 @@ function ocaGame(key){const T=OCA[key],ids=DUO,K=KD(),END=29,pos=[0,0],done=[fal
       else{msg.textContent='¿Cuántos puntos hay?';say('¿Cuántos puntos hay?');const o=shuf([n,...pickN([1,2,3,4,5,6].filter(x=>x!==n),2)]);
         nops.innerHTML=o.map(x=>`<button data-n="${x}">${x}</button>`).join('');
         let picked=false;nops.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(picked)return;if(+b.dataset.n===n){picked=true;fx(b,'boing');say('¡'+NUM[n]+'!');later(()=>move(t,n),900)}else{fx(b,'wig');tone(220,.15,'sine',.15);say('Cuenta los puntos del dado.')}})}}};spin()};
-  requestAnimationFrame(()=>{placeAll();sayQ([[T.hi,'es']]);later(setTurn,3200)});
+  requestAnimationFrame(()=>{placeAll();sayQ([[T.hi,'es']]);showEv(T.introE,T.hi,'intro',5600);later(setTurn,5800)});
   window.addEventListener('resize',placeAll,{once:true})}
+/* aullido del lobo */
+function howl(){try{const c=ctx(),o=c.createOscillator(),g=c.createGain(),v=c.createOscillator(),vg=c.createGain(),t=c.currentTime;
+  o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.linearRampToValueAtTime(620,t+.5);o.frequency.linearRampToValueAtTime(560,t+1.1);o.frequency.linearRampToValueAtTime(300,t+1.6);
+  v.frequency.value=6;vg.gain.value=14;v.connect(vg).connect(o.frequency);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.18,t+.15);g.gain.setValueAtTime(.18,t+1.2);g.gain.exponentialRampToValueAtTime(.001,t+1.7);
+  o.connect(g).connect(c.destination);o.start(t);v.start(t);o.stop(t+1.75);v.stop(t+1.75)}catch(e){}}
 G.ocacaperu=()=>ocaGame('ocacaperu');G.ocacerdos=()=>ocaGame('ocacerdos');
 
 /* ---------- yoga con cámara: copia la silueta (MediaPipe Pose, todo en el dispositivo; el vídeo no sale del móvil) ---------- */
