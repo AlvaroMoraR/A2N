@@ -439,7 +439,7 @@ body.ic-kid .act{--f:var(--kf)!important}body.ic-white .act{--f:#fff!important}
   </div>
   <div class="tip voz"><b>Bloquear el móvil</b><button id="lhOpen" style="min-height:48px;border-radius:14px;background:var(--pipo);font-weight:900">Ver cómo bloquear el móvil</button></div>
   <div class="tip"><b>Para salir:</b> mantén pulsado el candado 2 segundos y resuelve la multiplicación.<br><b>Bloqueo total del móvil:</b> en iPhone activa <b>Acceso guiado</b> (Ajustes › Accesibilidad, luego triple clic en el botón lateral). En Android usa <b>Fijar aplicación</b> (Ajustes › Seguridad). Así ni el botón de inicio les saca.</div>
-  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.39 (avatares) (castillo en acuarela).</div>
+  <div class="tip" style="font-size:13px;opacity:.7">Dibujos: <b>OpenMoji</b> (openmoji.org), licencia CC BY-SA 4.0.<br>Versión de la app: 1.40 (avatares) (castillo en acuarela).</div>
 </section>
 
 <style>
@@ -589,7 +589,7 @@ const OMF=new Set(["1F0CF", "1F1EC-1F1E7", "1F300", "1F308", "1F30A", "1F315", "
 /* dibujos en acuarela propios (sustituyen a OpenMoji donde existen) */
 const OMW=new Set(["1F308", "1F319", "1F339", "1F344", "1F370", "1F3BA", "1F3F0", "1F409", "1F42D", "1F438", "1F451", "1F478", "1F48E", "1F511", "1F514", "1F52E", "1F56F", "1F5DD", "1F5E1", "1F5FA", "1F6E1", "1F984", "1F989", "1F98B", "1F9D9", "1F9DA", "1F9F8", "1FA84", "1FA99", "1FA9E", "1FAD6", "2B50"]);
 /* avatares de los niños en acuarela: solo donde la cara representa a un niño */
-const OMAV=new Set(["1F423", "1F43C", "1F984", "1F98A"]),AVSEL='.face,.fc,.tk,.turn,.dsel,.pe,.who,.tag,.gbar,.score,.kd,.ph';
+const OMAV=new Set(["1F423", "1F42F", "1F430", "1F438", "1F43B", "1F43C", "1F984", "1F98A"]),AVSEL='.face,.fc,.tk,.turn,.dsel,.pe,.who,.tag,.gbar,.score,.kd,.ph';
 const OMRE=/(?:[\u{1F1E6}-\u{1F1FF}]{2}|[←-⯿☀-➿\u{1F000}-\u{1FAFF}]️?(?:‍[☀-➿\u{1F000}-\u{1FAFF}]️?)*)/gu;
 const omName=e=>{const a=[...e].map(c=>c.codePointAt(0).toString(16).toUpperCase()),b=a.filter(x=>x!=='FE0F').join('-');return OMF.has(a.join('-'))?a.join('-'):OMF.has(b)?b:null};
 const OMSKIP=new Set(['SCRIPT','STYLE','OPTION','SELECT','TEXTAREA','INPUT','TITLE','svg','text']);
