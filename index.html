@@ -664,7 +664,9 @@ const KIDS={};
 const AGE={yoga:[2,7],globos:[2,3],burbujas:[2,3],animales:[2,3],cuerpo:[2,3],grande:[2,3],inglesp:[2,3],xilofono:[2,4],colores:[2,4],escondite:[2,4],sonidos:[2,4],formas:[2,4],caras:[2,4],emociones:[2,5],secuencias:[2,5],espejo:[2,7],pintar:[2,7],memoria:[3,7],diferente:[3,7],laberinto:[3,7],ingles:[4,7],letras:[4,6],contar:[4,7],trazar:[4,7],silabas:[5,7],mezclas:[5,7],escribir:[5,7],sumas:[5,7],encompra:[5,7],endonde:[5,7],enpista:[5,7],enorden:[5,7],enletras:[5,7],ensonido:[5,7]};
 const ORD_P=['globos','caras','inglesp','espejo','yoga','formas','sonidos','cuerpo','escondite','grande','secuencias','memoria','laberinto','xilofono','pintar','emociones','animales','colores','diferente','burbujas'];
 const ORD_G=['escribir','sumas','contar','laberinto','espejo','yoga','trazar','silabas','mezclas','letras','diferente','ingles','encompra','endonde','enpista','enorden','enletras','ensonido','memoria','secuencias','emociones','caras','formas','sonidos','escondite','colores','xilofono','pintar'];
-const actsFor=a=>(a<=3?ORD_P:ORD_G).filter(k=>AGE[k][0]<=a&&a<=AGE[k][1]);
+/* juegos ocultos desde los 5 años (siguen en el código: para volver a mostrar uno, quitarlo de esta lista) */
+const HIDE5=new Set(['laberinto','espejo','yoga','silabas','mezclas','diferente','memoria','secuencias','pintar']);
+const actsFor=a=>(a<=3?ORD_P:ORD_G).filter(k=>AGE[k][0]<=a&&a<=AGE[k][1]&&!(a>=5&&HIDE5.has(k)));
 const PCOL=['var(--al)','var(--ai)','var(--mint)','var(--peach)','var(--pink)','var(--pipo)'],PKF=['#C4B0F0','#9CCBF2','#9FD3AE','#F2B08C','#E79BBB','#F5CB5C'];
 const FACES=['🦄','🐣','🦊','🐼','🐯','🐸','🐰','🐻','🦖','🐙','🐨','🦁'];
 let PROF=(()=>{try{const a=JSON.parse(localStorage.getItem('pq_perfiles'));if(Array.isArray(a))return a}catch(e){}return null})();
